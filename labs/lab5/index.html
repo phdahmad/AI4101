@@ -1,0 +1,311 @@
+<title>Lab 5 · Connecting AI to Real Data</title>
+<meta name="description" content="AI4101 Lab 5: connect Claude to Tafsir MCP and see how an AI gets information from a real source. In the lab, in pairs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --paper:#FAF7F2; --surface:#FFFFFF; --ink:#221A33; --ink-soft:#4A4258; --mute:#6B6378; --rule:#E4DCCF;
+  --accent:#3D2A6B; --accent-soft:#ECE7F6; --on-accent:#FFFFFF;
+  --gold:#8F6230; --gold-line:#D4A574; --gold-soft:#F6EBDD;
+  --teal:#23615C; --teal-soft:#DDEEEB;
+  --rose:#8E2F45; --rose-soft:#F6E3E7;
+  --seg-a:#3D2A6B; --seg-b:#6A55A0;
+  --display:"Crimson Pro",Georgia,"Times New Roman",serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#15111D; --surface:#1E1929; --ink:#EEE9F5; --ink-soft:#CFC7DC; --mute:#A99FB8; --rule:#342C44;
+    --accent:#C3B3F0; --accent-soft:#2B2340; --on-accent:#15111D;
+    --gold:#E2B887; --gold-line:#B98A57; --gold-soft:#33291E;
+    --teal:#86CBC2; --teal-soft:#1B3331; --rose:#F0A3B4; --rose-soft:#3A2129;
+    --seg-a:#8F7BD0; --seg-b:#5C4A92;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#15111D; --surface:#1E1929; --ink:#EEE9F5; --ink-soft:#CFC7DC; --mute:#A99FB8; --rule:#342C44;
+  --accent:#C3B3F0; --accent-soft:#2B2340; --on-accent:#15111D;
+  --gold:#E2B887; --gold-line:#B98A57; --gold-soft:#33291E;
+  --teal:#86CBC2; --teal-soft:#1B3331; --rose:#F0A3B4; --rose-soft:#3A2129;
+  --seg-a:#8F7BD0; --seg-b:#5C4A92;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;padding-inline:16px;padding-block:28px 56px}
+.wrap{max-width:920px;margin:0 auto;display:grid;gap:40px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold-line);outline-offset:2px;border-radius:4px}
+code,.mono{font-family:var(--mono);font-size:.88em}
+h1,h2,h3{font-family:var(--display);color:var(--accent);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:1.8rem;font-weight:600}
+h3{font-size:1.3rem;font-weight:600}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.section-head{display:grid;gap:4px}
+.section-head p{margin:0;color:var(--mute);max-width:65ch}
+
+/* Header */
+header{display:grid;gap:14px;border-bottom:2px solid var(--gold-line);padding-bottom:22px}
+header h1{font-size:clamp(2.3rem,6vw,3.4rem);font-weight:700}
+.subtitle{font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--ink-soft);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.facts li{border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.88rem;color:var(--ink-soft)}
+.facts b{color:var(--ink);font-weight:600}
+.note{font-size:.9rem;color:var(--mute);margin:0;max-width:70ch}
+
+/* Kit */
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.item{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px;display:grid;grid-template-rows:auto auto 1fr auto;gap:6px}
+.item .tag{font-family:var(--mono);font-size:.72rem;color:var(--mute);letter-spacing:.04em}
+.item h3{font-size:1.2rem}
+.item p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:.86rem;border-radius:6px;padding:7px 11px;border:1px solid var(--accent);color:var(--accent);background:transparent;cursor:pointer;font-family:var(--body)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn:hover{filter:brightness(1.08)}
+.item.submit{border-color:var(--gold-line);background:var(--gold-soft)}
+.plain{font-size:.86rem;color:var(--ink-soft)}
+
+/* Time ribbon */
+.ribbon{display:grid;gap:8px}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:var(--surface)}
+.seg{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono);font-size:.78rem;font-weight:600;min-width:0;border-right:1px solid var(--paper);text-decoration:none}
+.seg:nth-child(odd){background:var(--seg-a)} .seg:nth-child(even){background:var(--seg-b)}
+.seg.done{background:var(--teal)!important}
+.seg.spare{background:transparent!important;color:var(--mute);border-right:0}
+.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.74rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.progress{font-size:.9rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.progress b{font-variant-numeric:tabular-nums}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;font-size:.86rem}
+
+/* Parts */
+.parts{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--rule)}
+.part{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding-block:18px;border-bottom:1px solid var(--rule)}
+.num{font-family:var(--display);font-size:2.2rem;font-weight:700;color:var(--gold-line);line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.part.is-done .num{color:var(--teal)}
+.part-body{display:grid;gap:8px;min-width:0}
+.part-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.part-top h3{font-size:1.35rem}
+.mins{font-family:var(--mono);font-size:.8rem;color:var(--mute)}
+.goal{margin:0;max-width:65ch;color:var(--ink-soft)}
+.outputs{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;font-weight:600;border-radius:4px;padding:2px 8px;line-height:1.6}
+.chip.todo{background:var(--accent-soft);color:var(--accent)}
+.chip.shot{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
+.chip.report{background:var(--teal-soft);color:var(--teal)}
+.chip.paper{background:var(--rose-soft);color:var(--rose)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.86rem}
+.row label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--ink-soft)}
+.row input{width:18px;height:18px;accent-color:var(--teal)}
+figure{margin:4px 0 0;display:grid;gap:6px}
+figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}
+figcaption{font-size:.84rem;font-style:italic;color:var(--mute)}
+
+/* Checklist */
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.check ul{margin:0;padding-left:1.1em;display:grid;gap:6px;color:var(--ink-soft)}
+.filename{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.filename code{color:var(--accent);word-break:break-all}
+.copied{font-size:.8rem;color:var(--teal)}
+
+footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:var(--mute);display:grid;gap:4px}
+
+@media (max-width:760px){
+  .kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .check{grid-template-columns:1fr}
+}
+@media (max-width:460px){
+  .kit{grid-template-columns:1fr}
+  .part{grid-template-columns:40px minmax(0,1fr);gap:10px}
+  .num{font-size:1.7rem}
+  .seg{font-size:.66rem}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.back{font-size:.88rem;text-decoration:none;font-weight:600}
+.back:hover{text-decoration:underline}
+.btn.off{opacity:.45;cursor:not-allowed}
+.chip.video{background:var(--rose-soft);color:var(--rose)}
+.chip.opt{background:transparent;color:var(--mute);border:1px dashed var(--rule)}
+.problems{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:4px}
+.problems th,.problems td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.problems th{font-weight:600;color:var(--ink);background:var(--accent-soft)}
+.tablewrap{overflow-x:auto}
+.callout{background:var(--gold-soft);border-left:3px solid var(--gold-line);border-radius:6px;padding:10px 14px;font-size:.9rem;color:var(--ink-soft);max-width:70ch}
+#mcpurl{font-size:.8rem;white-space:normal;word-break:normal;overflow-wrap:normal;display:block;max-width:100%}
+.item .filename{min-width:0;max-width:100%;overflow:hidden}
+</style>
+
+<div class="wrap">
+  <header>
+    <a class="back" href="../">← All labs</a>
+    <div class="eyebrow">AI4101 · Artificial Intelligence Principles · Lab 5 · Module 2</div>
+    <h1>Connecting AI to Real Data with MCP</h1>
+    <p class="subtitle">Ask Claude about the Quran without a source, then with Tafsir MCP</p>
+    <ul class="facts">
+      <li><b>Pairs</b>, in the lab</li>
+      <li>About <b>100 minutes</b></li>
+      <li>A free <b>Claude</b> account, nothing to install</li>
+      <li>Report due <b>one week</b> after the lab</li>
+    </ul>
+  </header>
+
+  <p class="callout"><b>Respect and purpose.</b> In this lab we ask an AI about the Holy Quran. Treat the text with respect. The lab teaches how an AI system <b>gets</b> information; it is not a place to learn religious rulings, so do not ask for a fatwa or a ruling. Tafsir MCP is provided by Tafsir Center for Quranic Studies. Ask only the questions in the guide: the whole class shares the same server.</p>
+
+  <section class="section-head" aria-labelledby="kit-h">
+    <div class="eyebrow">Your files</div>
+    <h2 id="kit-h">Open these first</h2>
+    <p>The guide is the official reference. This page helps you move through the lab; when the two seem to differ, follow the guide.</p>
+  </section>
+  <div class="kit" style="margin-top:-24px">
+    <div class="item">
+      <span class="tag">GUIDE · 5 PAGES</span>
+      <h3>Lab guide</h3>
+      <p>Every step, the five questions to ask, and what to do if something goes wrong.</p>
+      <div class="btns">
+        <a class="btn primary" href="AI4101_M2_Lab5_Tafsir_MCP.pdf" target="_blank" rel="noopener">PDF</a>
+        <a class="btn" href="AI4101_M2_Lab5_Tafsir_MCP.docx" data-site-only target="_blank" rel="noopener">Word</a>
+      </div>
+    </div>
+    <div class="item">
+      <span class="tag">TOOL · FREE</span>
+      <h3>Claude + Tafsir MCP</h3>
+      <p>Add a custom connector named <b>Tafsir MCP</b> with this URL (guide, Part 2):</p>
+      <div class="filename"><code id="mcpurl">https://<wbr>mcp.tafsir.net/mcp</code><button class="btn" type="button" id="copyurl">Copy</button><span class="copied" id="copiedurl" hidden>Copied</span></div>
+      <div class="btns">
+        <a class="btn primary" href="https://claude.ai" target="_blank" rel="noopener">Open Claude</a>
+      </div>
+    </div>
+    <div class="item">
+      <span class="tag">REPORT · 6 SECTIONS</span>
+      <h3>Report template</h3>
+      <p>Fill it in as you go: two tables, two screenshots and short answers.</p>
+      <div class="btns">
+        <a class="btn primary" href="AI4101_M2_Lab5_Tafsir_MCP_ReportTemplate.docx" data-site-only target="_blank" rel="noopener">Template</a>
+      </div>
+    </div>
+    <div class="item submit">
+      <span class="tag">SUBMIT</span>
+      <h3>Submit the report</h3>
+      <p>One partner submits the PDF report, one week after the lab, the way your instructor announces in class.</p>
+      <div class="btns" id="bb-slot"><span class="plain">Both names and IDs on the first page.</span></div>
+    </div>
+  </div>
+
+  <section class="ribbon" aria-labelledby="plan-h">
+    <div class="section-head">
+      <div class="eyebrow">The lab</div>
+      <h2 id="plan-h">Seven steps, about 100 minutes</h2>
+      <p>Tick a step when your pair has finished it; the ticks stay in this browser only. Do Part 1 <b>before</b> you add the connector, or there is nothing to compare.</p>
+    </div>
+    <div class="progress"><span><b id="done-count">0</b> of <b id="total-count">7</b> steps done</span><button class="linkbtn" id="reset" type="button">Clear ticks</button></div>
+  </section>
+
+  <ol class="parts" id="parts" style="margin-top:-24px"></ol>
+
+  <section aria-labelledby="sub-h" class="check">
+    <div class="section-head" style="grid-column:1/-1">
+      <div class="eyebrow">Before you submit</div>
+      <h2 id="sub-h">Submit</h2>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Check the report</h3>
+      <ul>
+        <li>Both names and student IDs on the first page.</li>
+        <li>The tables in sections 1 and 2 are filled for Q1, Q2 and Q3.</li>
+        <li><b>Screenshot 1</b> (Q1 without the connector) and <b>Screenshot 2</b> (one answer with the tool box open).</li>
+        <li>Section 3 quotes the exact sentence you found in the Jalalayn text.</li>
+        <li>PEAS writes S and A as <b>channel — what it does</b>.</li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:10px;align-content:start">
+      <h3>Name the PDF</h3>
+      <div class="filename"><code id="fname">AI4101_Lab5_&lt;ID1&gt;_&lt;ID2&gt;.pdf</code><button class="btn" type="button" id="copy">Copy</button><span class="copied" id="copied" hidden>Copied</span></div>
+      <p class="plain" style="margin:0">Replace ID1 and ID2 with your two student IDs.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Stuck? The last page of the guide lists the common problems and what to try.</span>
+    <span>AI4101 Open Educational Resource · Curated, reviewed, and academically directed by Dr. Ahmad Alhindi · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+  </footer>
+</div>
+
+<script>
+const CONFIG = {
+  preview: false,  // true only for the claude.ai preview, where Word files cannot be served
+  submitLink: "",  // optional: a submission link shows a button
+  guidePdf: "AI4101_M2_Lab5_Tafsir_MCP.pdf"
+};
+
+// One entry per step of the guide. Wording follows the guide; the guide stays the reference.
+const Q = (rows) => `<div class="tablewrap"><table class="problems"><tbody>${rows.map(([a,b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
+const PARTS = [
+  {n:"0", t:"Before you start", m:"10 min", p:2, goal:"Sign in at claude.ai. A free account can add one custom connector: if yours already uses it, work on your partner’s account.", out:[]},
+  {n:"1", t:"Ask without a source", m:"15 min", p:2, goal:"New chat, no connector. Ask the three questions one at a time, exactly as written. Note a summary, the source named, and whether it says it is unsure.", out:[["shot","Screenshot 1"],["report","Report §1"]],
+   extra:Q([["Q1","What is Surah Al-Asr (103), verse 3 about? Give the Arabic text of the verse and name the tafsir you used."],["Q2","How many words are in Surah Al-Asr?"],["Q3","What does the Concise Quran Commentary (English) say about Surah Al-Kawthar (108), verse 3?"]])},
+  {n:"2", t:"Add the connector", m:"10 min", p:3, goal:"Customize › Connectors › + Add › Add custom connector. Name: Tafsir MCP. URL: https://mcp.tafsir.net/mcp. No sign-in. Then switch it on in a new chat: + › Connectors.", out:[]},
+  {n:"3", t:"Ask again, and watch the tools", m:"25 min", p:3, goal:"Ask Q1, Q2 and Q3 again. Open the tool box after each answer: which tool, which inputs, which source? What changed from Part 1?", out:[["shot","Screenshot 2"],["report","Report §2"]]},
+  {n:"4", t:"Check the data", m:"15 min", p:3, goal:"Read the tool result sentence by sentence. Is every sentence about this verse? Ask how many verses Surah Al-Asr has to check.", out:[["report","Report §3"]],
+   extra:Q([["Q4","Show me the Tafsir al-Jalalayn (English) text for Surah Al-Asr, verse 3, exactly as the tool returns it."]])},
+  {n:"5", t:"Who decided?", m:"15 min", p:4, goal:"Write PEAS for Claude with Tafsir MCP. Who chose the tool and its inputs? Is it closer to an agent than the Make scenario of Lab 4?", out:[["report","Report §4"]]},
+  {n:"6", t:"The borderline case", m:"10 min", p:4, goal:"Open the tool box and read the instruction to the AI inside the tool result. Is the answer still “from the source”? Which part is the tafsir, and which part is Claude’s?", out:[["report","Report §5"]],
+   extra:Q([["Q5","Explain Surah Al-Asr, verse 3, in your own words for a 12-year-old student."]])}
+];
+const KEY = "ai4101_lab5_steps";
+
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+function render() {
+  const list = $("parts"); list.innerHTML = "";
+  PARTS.forEach((x) => {
+    const li = document.createElement("li");
+    li.className = "part" + (done[x.n] ? " is-done" : "");
+    li.id = "part-" + x.n;
+    const chips = x.out.map(([k, v]) => `<span class="chip ${k}">${esc(v)}</span>`).join("");
+    const label = x.n === "0" ? x.t : "Part " + x.n + " · " + x.t;
+    li.innerHTML = `
+      <div class="num">${esc(x.n)}</div>
+      <div class="part-body">
+        <div class="part-top"><h3>${esc(label)}</h3>${x.m ? `<span class="mins">${esc(x.m)}</span>` : ""}</div>
+        <p class="goal">${esc(x.goal)}</p>
+        ${chips ? `<div class="outputs">${chips}</div>` : ""}
+        ${x.extra || ""}
+        <div class="row">
+          <label for="chk-${x.n}"><input type="checkbox" id="chk-${x.n}" ${done[x.n] ? "checked" : ""}> Our pair has finished this step</label>
+          <a href="${esc(CONFIG.guidePdf)}#page=${x.p}" target="_blank" rel="noopener">Guide, page ${x.p}</a>
+        </div>
+      </div>`;
+    list.appendChild(li);
+    li.querySelector("input").addEventListener("change", (e) => { done[x.n] = e.target.checked; save(); render(); });
+  });
+  $("done-count").textContent = PARTS.filter((x) => done[x.n]).length;
+  $("total-count").textContent = PARTS.length;
+}
+
+$("reset").addEventListener("click", () => { done = {}; save(); render(); });
+$("copy").addEventListener("click", () => {
+  const text = "AI4101_Lab5_<ID1>_<ID2>.pdf";
+  const ok = () => { $("copied").hidden = false; setTimeout(() => { $("copied").hidden = true; }, 1600); };
+  try { navigator.clipboard.writeText(text).then(ok, () => selectName()); } catch (e) { selectName(); }
+});
+$("copyurl").addEventListener("click", () => {
+  const ok = () => { $("copiedurl").hidden = false; setTimeout(() => { $("copiedurl").hidden = true; }, 1600); };
+  const sel = () => { const r = document.createRange(); r.selectNodeContents($("mcpurl")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try { navigator.clipboard.writeText("https://mcp.tafsir.net/mcp").then(ok, sel); } catch (e) { sel(); }
+});
+function selectName() { const r = document.createRange(); r.selectNodeContents($("fname")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+if (CONFIG.preview) document.querySelectorAll("[data-site-only]").forEach(a => {
+  const sp = document.createElement("span");
+  sp.className = "btn off"; sp.textContent = a.textContent; sp.title = "Available on the course site";
+  a.replaceWith(sp);
+});
+if (CONFIG.submitLink) $("bb-slot").innerHTML = `<a class="btn primary" href="${esc(CONFIG.submitLink)}" target="_blank" rel="noopener">Submit Lab 5</a>`;
+render();
+</script>

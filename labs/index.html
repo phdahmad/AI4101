@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
   <div class="how" style="margin-top:-24px">
     <div class="piece"><b>Lab page</b><span>Start here. The steps, your files, and what to submit.</span></div>
     <div class="piece"><b>Guide</b><span>The official reference, as PDF or Word. When the page and the guide differ, follow the guide.</span></div>
-    <div class="piece"><b>Tool</b><span>Where you do the work: Teachable Machine, Google Colab, and later n8n and Claude.</span></div>
+    <div class="piece"><b>Tool</b><span>Where you do the work: Teachable Machine, Google Colab, Make, and Claude with a connector.</span></div>
     <div class="piece"><b>Report template</b><span>Fill it in as you go, then save it as PDF.</span></div>
   </div>
 
@@ -146,10 +146,10 @@ const LABS = [
    meta:["Module 4","In the lab"], tool:"Google Colab"},
   {n:4, open:false, title:"Agents and Automation",
    text:"Build an automation that calls a large language model, and see what makes it an agent.",
-   meta:["Module 2","In the lab"], tool:"n8n"},
-  {n:5, open:false, title:"Connecting AI to Real Data with MCP",
+   meta:["Module 2","In the lab"], tool:"Make"},
+  {n:5, open:true, href:"lab5/", title:"Connecting AI to Real Data with MCP",
    text:"Connect an AI assistant to a real source of knowledge through the Model Context Protocol, using Tafsir MCP.",
-   meta:["Beyond the syllabus","In the lab"], tool:"Tafsir MCP"}
+   meta:["Module 2","Beyond the syllabus","In the lab"], tool:"Tafsir MCP"}
 ];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 document.getElementById("labs").innerHTML = LABS.map((l) => `
