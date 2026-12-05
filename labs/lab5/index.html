@@ -1,5 +1,5 @@
 <title>Lab 5 · Connecting AI to Real Data</title>
-<meta name="description" content="AI4101 Lab 5: connect Claude to Tafsir MCP and see how an AI gets information from a real source. In the lab, in pairs.">
+<meta name="description" content="AI4101 Lab 5: connect Claude or ChatGPT to Tafsir MCP and see how an AI gets information from a real source. In the lab, in pairs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -135,6 +135,14 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
 .callout{background:var(--gold-soft);border-left:3px solid var(--gold-line);border-radius:6px;padding:10px 14px;font-size:.9rem;color:var(--ink-soft);max-width:70ch}
 #mcpurl{font-size:.8rem;white-space:normal;word-break:normal;overflow-wrap:normal;display:block;max-width:100%}
 .item .filename{min-width:0;max-width:100%;overflow:hidden}
+.connect{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-24px}
+.conn{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px;display:grid;gap:8px;align-content:start}
+.conn.main{border-color:var(--gold-line)}
+.conn h3{font-size:1.2rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.conn h3 small{font-family:var(--mono);font-size:.72rem;color:var(--mute);font-weight:400;letter-spacing:.04em}
+.conn ol{margin:0;padding-inline-start:1.3em;display:grid;gap:4px;font-size:.9rem;color:var(--ink-soft)}
+.conn .note{margin:0;font-size:.84rem;color:var(--mute)}
+@media (max-width:720px){.connect{grid-template-columns:1fr}}
 </style>
 
 <div class="wrap">
@@ -146,7 +154,7 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
     <ul class="facts">
       <li><b>Pairs</b>, in the lab</li>
       <li>About <b>100 minutes</b></li>
-      <li>A free <b>Claude</b> account, nothing to install</li>
+      <li>A free <b>Claude</b> account (or <b>ChatGPT</b> on some plans), nothing to install</li>
       <li>Report due <b>one week</b> after the lab</li>
     </ul>
   </header>
@@ -169,12 +177,13 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
       </div>
     </div>
     <div class="item">
-      <span class="tag">TOOL · FREE</span>
-      <h3>Claude + Tafsir MCP</h3>
-      <p>Add a custom connector named <b>Tafsir MCP</b> with this URL (guide, Part 2):</p>
+      <span class="tag">TOOL · CLAUDE OR CHATGPT</span>
+      <h3>Tafsir MCP</h3>
+      <p>Connect this server to Claude or ChatGPT (steps below, and guide Part 2):</p>
       <div class="filename"><code id="mcpurl">https://<wbr>mcp.tafsir.net/mcp</code><button class="btn" type="button" id="copyurl">Copy</button><span class="copied" id="copiedurl" hidden>Copied</span></div>
       <div class="btns">
         <a class="btn primary" href="https://claude.ai" target="_blank" rel="noopener">Open Claude</a>
+        <a class="btn" href="https://chatgpt.com" target="_blank" rel="noopener">Open ChatGPT</a>
       </div>
     </div>
     <div class="item">
@@ -190,6 +199,36 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
       <h3>Submit the report</h3>
       <p>One partner submits the PDF report, one week after the lab, the way your instructor announces in class.</p>
       <div class="btns" id="bb-slot"><span class="plain">Both names and IDs on the first page.</span></div>
+    </div>
+  </div>
+
+  <section class="section-head" aria-labelledby="conn-h">
+    <div class="eyebrow">Connect</div>
+    <h2 id="conn-h">Claude or ChatGPT</h2>
+    <p>The server is the same: <code>https://mcp.tafsir.net/mcp</code>. Use Claude if you can; use ChatGPT only if your plan offers custom MCP servers. Do Part 1 <b>before</b> you connect.</p>
+  </section>
+  <div class="connect">
+    <div class="conn main">
+      <h3>Claude <small>CUSTOM CONNECTOR · FREE ACCOUNT</small></h3>
+      <ol>
+        <li><b>Customize › Connectors</b></li>
+        <li><b>+ Add › Add custom connector</b></li>
+        <li>Name <b>Tafsir MCP</b>, paste the URL, <b>Continue</b></li>
+        <li>No sign-in needed: <b>Add</b></li>
+        <li>New chat: <b>+ › Connectors</b>, switch Tafsir MCP on</li>
+      </ol>
+      <p class="note">A free account can add one custom connector.</p>
+    </div>
+    <div class="conn">
+      <h3>ChatGPT <small>CUSTOM MCP SERVER · SOME PLANS</small></h3>
+      <ol>
+        <li><b>Plugins › +</b> (on the web)</li>
+        <li><b>Add custom MCP server</b></li>
+        <li>Name <b>Tafsir MCP</b>, paste the URL under <b>Connection</b></li>
+        <li><b>No authentication</b>, tick the warning, <b>Create as a plugin</b>, install</li>
+        <li>New chat: type <b>@</b> and choose Tafsir MCP</li>
+      </ol>
+      <p class="note">If you do not see <b>Add custom MCP server</b>, your plan does not allow it: use Claude. In the guide, read “Claude” as “ChatGPT”.</p>
     </div>
   </div>
 
@@ -245,7 +284,7 @@ const PARTS = [
   {n:"0", t:"Before you start", m:"10 min", p:2, goal:"Sign in at claude.ai. A free account can add one custom connector: if yours already uses it, work on your partner’s account.", out:[]},
   {n:"1", t:"Ask without a source", m:"15 min", p:2, goal:"New chat, no connector. Ask the three questions one at a time, exactly as written. Note a summary, the source named, and whether it says it is unsure.", out:[["shot","Screenshot 1"],["report","Report §1"]],
    extra:Q([["Q1","What is Surah Al-Asr (103), verse 3 about? Give the Arabic text of the verse and name the tafsir you used."],["Q2","How many words are in Surah Al-Asr?"],["Q3","What does the Concise Quran Commentary (English) say about Surah Al-Kawthar (108), verse 3?"]])},
-  {n:"2", t:"Add the connector", m:"10 min", p:3, goal:"Customize › Connectors › + Add › Add custom connector. Name: Tafsir MCP. URL: https://mcp.tafsir.net/mcp. No sign-in. Then switch it on in a new chat: + › Connectors.", out:[]},
+  {n:"2", t:"Add the connector", m:"10 min", p:3, goal:"Claude: Customize › Connectors › + Add › Add custom connector. ChatGPT (some plans): Plugins › + › Add custom MCP server. Name: Tafsir MCP. URL: https://mcp.tafsir.net/mcp. No sign-in. Then switch it on in a new chat.", out:[]},
   {n:"3", t:"Ask again, and watch the tools", m:"25 min", p:3, goal:"Ask Q1, Q2 and Q3 again. Open the tool box after each answer: which tool, which inputs, which source? What changed from Part 1?", out:[["shot","Screenshot 2"],["report","Report §2"]]},
   {n:"4", t:"Check the data", m:"15 min", p:3, goal:"Read the tool result sentence by sentence. Is every sentence about this verse? Ask how many verses Surah Al-Asr has to check.", out:[["report","Report §3"]],
    extra:Q([["Q4","Show me the Tafsir al-Jalalayn (English) text for Surah Al-Asr, verse 3, exactly as the tool returns it."]])},
