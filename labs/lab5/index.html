@@ -138,6 +138,8 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
 .connect{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-24px}
 .conn{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px;display:grid;gap:8px;align-content:start}
 .conn.main{border-color:var(--gold-line)}
+.watch{display:grid;gap:14px}
+.watch video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--rule);background:#0e1530}
 .conn h3{font-size:1.2rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .conn h3 small{font-family:var(--mono);font-size:.72rem;color:var(--mute);font-weight:400;letter-spacing:.04em}
 .conn ol{margin:0;padding-inline-start:1.3em;display:grid;gap:4px;font-size:.9rem;color:var(--ink-soft)}
@@ -158,6 +160,14 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
       <li>Report due <b>one week</b> after the lab</li>
     </ul>
   </header>
+
+  <section class="watch" aria-labelledby="watch-h">
+    <div class="section-head">
+      <h2 id="watch-h">Watch first: What is MCP?</h2>
+      <p>A 76-second explainer. On-screen text is in Arabic, with the key terms in English.</p>
+    </div>
+    <video controls playsinline preload="metadata" poster="mcp-explainer-poster.jpg" aria-label="Explainer video: What is MCP?"><source src="mcp-explainer.mp4" type="video/mp4"></video>
+  </section>
 
   <p class="callout"><b>Respect and purpose.</b> In this lab we ask an AI about the Holy Quran. Treat the text with respect. The lab teaches how an AI system <b>gets</b> information; it is not a place to learn religious rulings, so do not ask for a fatwa or a ruling. Tafsir MCP is provided by Tafsir Center for Quranic Studies. Ask only the questions in the guide: the whole class shares the same server.</p>
 
