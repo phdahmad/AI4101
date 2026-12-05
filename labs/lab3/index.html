@@ -165,7 +165,7 @@ figure:has(img[src="fig-route.png"]){max-width:380px}
     <div class="item">
       <span class="tag">GUIDE · 5 PAGES</span>
       <h3>Lab guide</h3>
-      <p>Every part, the words you need, the five questions and what to do if something goes wrong.</p>
+      <p>Every part, the words you need, the six questions and what to do if something goes wrong.</p>
       <div class="btns">
         <a class="btn primary" href="AI4101_M4_Lab3_LocalSearch_GA.pdf" target="_blank" rel="noopener">PDF</a>
         <a class="btn" href="AI4101_M4_Lab3_LocalSearch_GA.docx" data-site-only target="_blank" rel="noopener">Word</a>
@@ -225,9 +225,9 @@ const PARTS = [
   {n:"4", t:"Genetic algorithm", m:"", p:3, goal:"A population of 30 routes: tournament selection, order crossover, swap mutation, and the child replaces the worst route.", out:[],
    extra:Q([["Q4","What happens with mutation rate 0.0? If no child is ever mutated, where can new orders of cities come from?"]])},
   {n:"5", t:"The hybrid: the students’ idea", m:"", p:3, goal:"After crossover and mutation, give each child 15 local search steps with reverse moves.", out:[["todo","TODO 3"]]},
-  {n:"6", t:"A fair race", m:"", p:4, goal:"Race 1 gives every method 500 steps; race 2 gives every method the same budget of 20,000 evaluations. Compare.", out:[],
+  {n:"6", t:"A fair race, then more cities", m:"", p:4, goal:"Race 1 gives every method 500 steps; race 2 gives every method the same budget of 20,000 evaluations. Then Part 6b repeats the race on 10, 20, 40 and 80 cities.", out:[],
    fig:["fig-race.png","Best route found so far against the evaluations used."],
-   extra:Q([["Q5","With the same budget, did the hybrid improve on the genetic algorithm? Did it beat local search with reverse moves? Was the students’ idea a good idea?"]])},
+   extra:Q([["Q5","With the same budget, did the hybrid improve on the genetic algorithm? Did it beat local search with reverse moves? Was the students’ idea a good idea?"],["Q6","Which method would you choose for 20 cities, and which for 80, with this budget? Why do the population methods suffer most when the cities grow?"]])},
   {n:"7", t:"Optional: your own idea", m:"", p:4, goal:"An adaptive local search, another value of K, or local search started from the hybrid’s best route. Keep the budget the same.", out:[]}
 ];
 const KEY = "ai4101_lab3_steps";
