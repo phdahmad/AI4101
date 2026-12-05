@@ -151,6 +151,7 @@ figure:has(img[src="fig-route.png"]){max-width:380px}
       <li><b>Google Colab</b>, nothing to install</li>
       <li>Run in class in the week of <b>29 November 2026</b></li>
       <li><b>No report</b>: the questions are exam practice</li>
+      <li><b>Solution</b> published after the lab</li>
     </ul>
   </header>
 
@@ -181,10 +182,13 @@ figure:has(img[src="fig-route.png"]){max-width:380px}
       </div>
     </div>
     <div class="item submit">
-      <span class="tag">FROM THE CLASS</span>
-      <h3>The students’ idea</h3>
-      <p>Part 5 is a hybrid of local search and the genetic algorithm, proposed by AI4101 students in class. Part 6 tests it fairly.</p>
-      <div class="btns"><span class="plain">Nothing to submit for this lab.</span></div>
+      <span class="tag">SOLUTION · AFTER THE LAB</span>
+      <h3>Solution notebook</h3>
+      <p>Published after the lab. All TODOs are solved and every cell has its output, so you can compare with your own run. Part 5, the hybrid, was proposed by AI4101 students in class.</p>
+      <div class="btns">
+        <a class="btn primary" id="colab-sol" href="#" target="_blank" rel="noopener">Open in Colab</a>
+        <a class="btn" href="AI4101_M4_Lab3_LocalSearch_GA_Solution.ipynb" data-site-only target="_blank" rel="noopener">.ipynb</a>
+      </div>
     </div>
   </div>
 
@@ -209,6 +213,7 @@ figure:has(img[src="fig-route.png"]){max-width:380px}
 const CONFIG = {
   preview: false,  // true only for the claude.ai preview, where Word files cannot be served
   colab: "https://colab.research.google.com/github/phdahmad/AI4101/blob/main/labs/lab3/AI4101_M4_Lab3_LocalSearch_GA.ipynb",
+  colabSolution: "https://colab.research.google.com/github/phdahmad/AI4101/blob/main/labs/lab3/AI4101_M4_Lab3_LocalSearch_GA_Solution.ipynb",
   guidePdf: "AI4101_M4_Lab3_LocalSearch_GA.pdf"
 };
 
@@ -274,5 +279,6 @@ if (CONFIG.preview) document.querySelectorAll("[data-site-only]").forEach(a => {
   a.replaceWith(sp);
 });
 $("colab").href = CONFIG.colab;
+$("colab-sol").href = CONFIG.colabSolution;
 render();
 </script>
