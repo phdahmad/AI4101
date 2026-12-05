@@ -1,0 +1,275 @@
+<title>Lab 4 · Agents and Automation</title>
+<meta name="description" content="AI4101 Lab 4: build a Make automation that saves every Telegram group message to Google Sheets, then ask what would make it an agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --paper:#FAF7F2; --surface:#FFFFFF; --ink:#221A33; --ink-soft:#4A4258; --mute:#6B6378; --rule:#E4DCCF;
+  --accent:#3D2A6B; --accent-soft:#ECE7F6; --on-accent:#FFFFFF;
+  --gold:#8F6230; --gold-line:#D4A574; --gold-soft:#F6EBDD;
+  --teal:#23615C; --teal-soft:#DDEEEB;
+  --rose:#8E2F45; --rose-soft:#F6E3E7;
+  --seg-a:#3D2A6B; --seg-b:#6A55A0;
+  --display:"Crimson Pro",Georgia,"Times New Roman",serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#15111D; --surface:#1E1929; --ink:#EEE9F5; --ink-soft:#CFC7DC; --mute:#A99FB8; --rule:#342C44;
+    --accent:#C3B3F0; --accent-soft:#2B2340; --on-accent:#15111D;
+    --gold:#E2B887; --gold-line:#B98A57; --gold-soft:#33291E;
+    --teal:#86CBC2; --teal-soft:#1B3331; --rose:#F0A3B4; --rose-soft:#3A2129;
+    --seg-a:#8F7BD0; --seg-b:#5C4A92;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#15111D; --surface:#1E1929; --ink:#EEE9F5; --ink-soft:#CFC7DC; --mute:#A99FB8; --rule:#342C44;
+  --accent:#C3B3F0; --accent-soft:#2B2340; --on-accent:#15111D;
+  --gold:#E2B887; --gold-line:#B98A57; --gold-soft:#33291E;
+  --teal:#86CBC2; --teal-soft:#1B3331; --rose:#F0A3B4; --rose-soft:#3A2129;
+  --seg-a:#8F7BD0; --seg-b:#5C4A92;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;padding-inline:16px;padding-block:28px 56px}
+.wrap{max-width:920px;margin:0 auto;display:grid;gap:40px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold-line);outline-offset:2px;border-radius:4px}
+code,.mono{font-family:var(--mono);font-size:.88em}
+h1,h2,h3{font-family:var(--display);color:var(--accent);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:1.8rem;font-weight:600}
+h3{font-size:1.3rem;font-weight:600}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.section-head{display:grid;gap:4px}
+.section-head p{margin:0;color:var(--mute);max-width:65ch}
+
+/* Header */
+header{display:grid;gap:14px;border-bottom:2px solid var(--gold-line);padding-bottom:22px}
+header h1{font-size:clamp(2.3rem,6vw,3.4rem);font-weight:700}
+.subtitle{font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--ink-soft);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.facts li{border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.88rem;color:var(--ink-soft)}
+.facts b{color:var(--ink);font-weight:600}
+.note{font-size:.9rem;color:var(--mute);margin:0;max-width:70ch}
+
+/* Kit */
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.item{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px;display:grid;grid-template-rows:auto auto 1fr auto;gap:6px}
+.item .tag{font-family:var(--mono);font-size:.72rem;color:var(--mute);letter-spacing:.04em}
+.item h3{font-size:1.2rem}
+.item p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:.86rem;border-radius:6px;padding:7px 11px;border:1px solid var(--accent);color:var(--accent);background:transparent;cursor:pointer;font-family:var(--body)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn:hover{filter:brightness(1.08)}
+.item.submit{border-color:var(--gold-line);background:var(--gold-soft)}
+.plain{font-size:.86rem;color:var(--ink-soft)}
+
+/* Time ribbon */
+.ribbon{display:grid;gap:8px}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:var(--surface)}
+.seg{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono);font-size:.78rem;font-weight:600;min-width:0;border-right:1px solid var(--paper);text-decoration:none}
+.seg:nth-child(odd){background:var(--seg-a)} .seg:nth-child(even){background:var(--seg-b)}
+.seg.done{background:var(--teal)!important}
+.seg.spare{background:transparent!important;color:var(--mute);border-right:0}
+.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.74rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.progress{font-size:.9rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.progress b{font-variant-numeric:tabular-nums}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;font-size:.86rem}
+
+/* Parts */
+.parts{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--rule)}
+.part{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding-block:18px;border-bottom:1px solid var(--rule)}
+.num{font-family:var(--display);font-size:2.2rem;font-weight:700;color:var(--gold-line);line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.part.is-done .num{color:var(--teal)}
+.part-body{display:grid;gap:8px;min-width:0}
+.part-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.part-top h3{font-size:1.35rem}
+.mins{font-family:var(--mono);font-size:.8rem;color:var(--mute)}
+.goal{margin:0;max-width:65ch;color:var(--ink-soft)}
+.outputs{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;font-weight:600;border-radius:4px;padding:2px 8px;line-height:1.6}
+.chip.todo{background:var(--accent-soft);color:var(--accent)}
+.chip.shot{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
+.chip.report{background:var(--teal-soft);color:var(--teal)}
+.chip.paper{background:var(--rose-soft);color:var(--rose)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.86rem}
+.row label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--ink-soft)}
+.row input{width:18px;height:18px;accent-color:var(--teal)}
+figure{margin:4px 0 0;display:grid;gap:6px}
+figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}
+figcaption{font-size:.84rem;font-style:italic;color:var(--mute)}
+
+/* Checklist */
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.check ul{margin:0;padding-left:1.1em;display:grid;gap:6px;color:var(--ink-soft)}
+.filename{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.filename code{color:var(--accent);word-break:break-all}
+.copied{font-size:.8rem;color:var(--teal)}
+
+footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:var(--mute);display:grid;gap:4px}
+
+@media (max-width:760px){
+  .kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .check{grid-template-columns:1fr}
+}
+@media (max-width:460px){
+  .kit{grid-template-columns:1fr}
+  .part{grid-template-columns:40px minmax(0,1fr);gap:10px}
+  .num{font-size:1.7rem}
+  .seg{font-size:.66rem}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.back{font-size:.88rem;text-decoration:none;font-weight:600}
+.back:hover{text-decoration:underline}
+.btn.off{opacity:.45;cursor:not-allowed}
+.chip.video{background:var(--rose-soft);color:var(--rose)}
+.chip.opt{background:transparent;color:var(--mute);border:1px dashed var(--rule)}
+.problems{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:4px}
+.problems th,.problems td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.problems th{font-weight:600;color:var(--ink);background:var(--accent-soft)}
+.tablewrap{overflow-x:auto}
+.callout{background:var(--gold-soft);border-left:3px solid var(--gold-line);border-radius:6px;padding:10px 14px;font-size:.9rem;color:var(--ink-soft);max-width:70ch}
+figure{margin:4px 0 0;display:grid;gap:6px;max-width:640px}
+figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}
+figcaption{font-size:.84rem;color:var(--mute)}
+figure:has(img[src="fig-scenario.png"]){max-width:420px}
+figure:has(img[src="fig-telegram.png"]),figure:has(img[src="fig-sheets.png"]){max-width:480px}
+.item .filename{min-width:0;max-width:100%;overflow:hidden}
+</style>
+
+<div class="wrap">
+  <header>
+    <a class="back" href="../">← All labs</a>
+    <div class="eyebrow">AI4101 · Artificial Intelligence Principles · Lab 4 · Module 2</div>
+    <h1>Agents and Automation: Telegram to Google Sheets</h1>
+    <p class="subtitle">Build your first automation, then ask what would make it an agent</p>
+    <ul class="facts">
+      <li><b>Pairs</b>, in the lab</li>
+      <li><b>Make</b>, free plan, no code</li>
+      <li>Run in class in the week of <b>29 November 2026</b></li>
+      <li><b>No report</b>: the questions are exam practice</li>
+    </ul>
+  </header>
+
+  <figure style="max-width:760px"><img src="fig-flow.png" alt="Telegram group, then your bot, then a Make scenario (trigger Watch Updates, action Add a Row), then a Google Sheet with one new row per message."><figcaption>The automation you will build. This lab builds the automation part; Parts 6 and 7 ask what it would need to become an agent, and Lab 5 shows an AI that chooses its own tools.</figcaption></figure>
+
+  <section class="section-head" aria-labelledby="kit-h">
+    <div class="eyebrow">Your files</div>
+    <h2 id="kit-h">Open these first</h2>
+    <p>The guide is the official reference. This page helps you move through the lab; when the two seem to differ, follow the guide.</p>
+  </section>
+  <div class="kit" style="margin-top:-24px">
+    <div class="item">
+      <span class="tag">GUIDE · 7 PAGES</span>
+      <h3>Lab guide</h3>
+      <p>Every step with screenshots, the words you need, six questions and what to do if something goes wrong.</p>
+      <div class="btns">
+        <a class="btn primary" href="AI4101_M2_Lab4_Make_Telegram_Sheets.pdf" target="_blank" rel="noopener">PDF</a>
+        <a class="btn" href="AI4101_M2_Lab4_Make_Telegram_Sheets.docx" data-site-only target="_blank" rel="noopener">Word</a>
+      </div>
+    </div>
+    <div class="item">
+      <span class="tag">YOU NEED</span>
+      <h3>Three free accounts</h3>
+      <p><b>Telegram</b> on your phone or desktop, <b>Make</b> on the free plan, and a <b>Google</b> account for the sheet.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.make.com/" target="_blank" rel="noopener">make.com</a>
+      </div>
+    </div>
+    <div class="item submit">
+      <span class="tag">KEEP IT PRIVATE</span>
+      <h3>Token and webhook</h3>
+      <p>Your bot’s token and your webhook address work like passwords. Never post them in the group or in a screenshot.</p>
+      <div class="btns"><span class="plain">Nothing to submit for this lab.</span></div>
+    </div>
+  </div>
+
+  <section class="ribbon" aria-labelledby="plan-h">
+    <div class="section-head">
+      <div class="eyebrow">The lab</div>
+      <h2 id="plan-h">Seven parts</h2>
+      <p>Tick a step when your pair has finished it; the ticks stay in this browser only. The screenshots come from our class run; the names in the sheet are examples.</p>
+    </div>
+    <div class="progress"><span><b id="done-count">0</b> of <b id="total-count">7</b> steps done</span><button class="linkbtn" id="reset" type="button">Clear ticks</button></div>
+  </section>
+
+  <ol class="parts" id="parts" style="margin-top:-24px"></ol>
+
+  <footer>
+    <span>Stuck? The last page of the guide lists the common problems and what to try.</span>
+    <span>AI4101 Open Educational Resource · Curated, reviewed, and academically directed by Dr. Ahmad Alhindi · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+  </footer>
+</div>
+
+<script>
+const CONFIG = {
+  preview: false,  // true only for the claude.ai preview, where Word files cannot be served
+  guidePdf: "AI4101_M2_Lab4_Make_Telegram_Sheets.pdf"
+};
+
+// One entry per step of the guide. Wording follows the guide; the guide stays the reference.
+const Q = (rows) => `<div class="tablewrap"><table class="problems"><tbody>${rows.map(([a,b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
+const PARTS = [
+  {n:"1", t:"A Telegram group and a bot", m:"", p:2, goal:"Create a group, then a bot with @BotFather (/newbot). Copy the token. Send /setprivacy › Disable, then add the bot to the group.", out:[]},
+  {n:"2", t:"A sheet to write into", m:"", p:2, goal:"A new Google Sheet named Lab 4 Messages, with Date, From and Text in row 1.", out:[]},
+  {n:"3", t:"Build the scenario in Make", m:"", p:3, goal:"Trigger: Telegram Bot › Watch Updates (add a webhook and paste the token). Action: Google Sheets › Add a Row. Map Date, First Name and Text to the three columns.", out:[],
+   fig:["fig-telegram.png","The trigger: Telegram Bot › Watch Updates. Our webhook address is blurred."]},
+  {n:"4", t:"Run it", m:"", p:4, goal:"Run once, send a message and watch the new row. Then set Immediately as data arrives and switch the scenario to Active.", out:[],
+   fig:["fig-sheet.png","What the sheet looks like. The names and messages are examples."],
+   extra:Q([["Q1","Name the trigger and the action. Which module waits, and which does the work?"],["Q2","Some rows have an empty Text column. What happened in the group at that moment?"],["Q3","You sent a message at 16:41, but the Date says 13:41…Z. Why?"]])},
+  {n:"5", t:"What did it cost?", m:"", p:5, goal:"Each run has two modules, so it uses 2 credits. In class the scenario used 76 credits. The free plan gives 1,000 a month.", out:[],
+   fig:["fig-usage.png","The scenario page in class: 76 credits used, each run under a second."],
+   extra:Q([["Q4","How many messages can 1,000 credits save? A class of 40 sends 20 messages each a day: how long do the credits last?"]])},
+  {n:"6", t:"Is this an agent? (the borderline case)", m:"", p:6, goal:"It perceives (each message) and acts (a new row), on its own. But who decided what it does?", out:[],
+   extra:Q([["Q5","Is your scenario an agent? One reason for yes, one for no. What would make it closer to an agent?"],["Q6","The sheet saves everyone’s name. Did they agree? What should a group owner tell members?"]])},
+  {n:"7", t:"Optional: go further", m:"", p:6, goal:"Add a filter that skips empty rows, a reply in the group (“Saved ✅”), or an AI step that labels each message. Then switch the scenario off.", out:[]}
+];
+const KEY = "ai4101_lab4_steps";
+
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+function render() {
+  const list = $("parts"); list.innerHTML = "";
+  PARTS.forEach((x) => {
+    const li = document.createElement("li");
+    li.className = "part" + (done[x.n] ? " is-done" : "");
+    li.id = "part-" + x.n;
+    const chips = x.out.map(([k, v]) => `<span class="chip ${k}">${esc(v)}</span>`).join("");
+    const label = "Part " + x.n + " · " + x.t;
+    li.innerHTML = `
+      <div class="num">${esc(x.n)}</div>
+      <div class="part-body">
+        <div class="part-top"><h3>${esc(label)}</h3>${x.m ? `<span class="mins">${esc(x.m)}</span>` : ""}</div>
+        <p class="goal">${esc(x.goal)}</p>
+        ${chips ? `<div class="outputs">${chips}</div>` : ""}
+        ${x.fig ? `<figure><img src="${esc(x.fig[0])}" alt="${esc(x.fig[1])}"><figcaption>${esc(x.fig[1])}</figcaption></figure>` : ""}
+        ${x.extra || ""}
+        <div class="row">
+          <label for="chk-${x.n}"><input type="checkbox" id="chk-${x.n}" ${done[x.n] ? "checked" : ""}> Our pair has finished this step</label>
+          <a href="${esc(CONFIG.guidePdf)}#page=${x.p}" target="_blank" rel="noopener">Guide, page ${x.p}</a>
+        </div>
+      </div>`;
+    list.appendChild(li);
+    li.querySelector("input").addEventListener("change", (e) => { done[x.n] = e.target.checked; save(); render(); });
+  });
+  $("done-count").textContent = PARTS.filter((x) => done[x.n]).length;
+  $("total-count").textContent = PARTS.length;
+}
+
+$("reset").addEventListener("click", () => { done = {}; save(); render(); });
+
+if (CONFIG.preview) document.querySelectorAll("[data-site-only]").forEach(a => {
+  const sp = document.createElement("span");
+  sp.className = "btn off"; sp.textContent = a.textContent; sp.title = "Available on the course site";
+  a.replaceWith(sp);
+});
+render();
+</script>
