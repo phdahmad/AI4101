@@ -241,6 +241,44 @@ nav.jump a:hover{border-color:var(--accent)}
   .count b{font-size:1.15rem}
   .count span:last-child{flex-basis:100%;font-size:.84rem}
 }
+
+/* Journey round: sticky jump nav, step actions, starting points, FAQ, help */
+nav.jump{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--paper);padding-block:8px;margin-block:-8px;border-bottom:1px solid var(--rule)}
+nav.jump::-webkit-scrollbar{display:none}
+nav.jump a{flex:1 0 auto;white-space:nowrap}
+@media (max-height:560px){nav.jump{position:static;border-bottom:0}}
+#tracks,#ideas,#downloads,#steps,#submission,#assessment,#faq,#start,#help,#faq-team,#faq-after,#faq-lang,#faq-late,#faq-access{scroll-margin-top:72px}
+.start{border:1px solid var(--rule);border-radius:10px;background:var(--surface);padding:14px 16px;display:grid;gap:6px}
+.start h3{font-size:1.15rem}
+.start p{margin:0;color:var(--mute);font-size:.9rem}
+.start ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.start li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:.92rem}
+.start li b{min-width:6.5rem;color:var(--ink-soft)}
+.conn small a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts .btn{min-height:40px;font-size:.84rem}
+.after{margin:0;font-size:.88rem;color:var(--ink-soft)}
+.row{gap:6px 14px}
+.row label{min-height:40px}
+.row > a{display:inline-flex;align-items:center;min-height:40px}
+#reset{min-height:40px;padding-inline:6px}
+.submit-sec{display:grid;gap:14px}
+.submit-sec .fname-block{display:grid;gap:10px}
+.faq{display:grid;gap:14px}
+.faq-groups{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));align-items:start}
+.faq-group{display:grid;gap:8px}
+.faq-group h3{font-size:1.05rem;font-family:var(--body);font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.faq details{border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+.faq summary{cursor:pointer;list-style:none;padding:10px 14px;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;color:var(--accent)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:1.2rem;line-height:1;flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq .ans{padding:0 14px 12px;color:var(--ink-soft);font-size:.93rem;display:grid;gap:6px}
+.faq .ans p{margin:0}
+.faq .ans ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.help{border:1px solid var(--rule);border-inline-start:4px solid var(--teal);border-radius:10px;background:var(--teal-soft);padding:12px 16px;display:grid;gap:4px}
+.help h3{font-size:1.15rem;color:var(--teal)}
+.help p{margin:0;color:var(--ink-soft)}
 </style>
 
 <div class="wrap">
@@ -262,50 +300,14 @@ nav.jump a:hover{border-color:var(--accent)}
     <div class="timeline"><ol class="stages" id="stages"><li data-stage="reg"><b>Registration</b><span>until Thu 10 Dec, 23:59</span></li><li data-stage="build"><b>Build and test</b><span>11 – 18 Dec</span></li><li data-stage="submit"><b>Submission day</b><span>Sat 19 Dec, until 23:59</span></li><li data-stage="after"><b>Marking</b><span>after 19 Dec</span></li></ol>
     <p class="note">All times are Saudi time.</p></div>
     </div>
-    <nav class="jump" aria-label="On this page"><a href="#tracks">Tracks</a><a href="#ideas">Project ideas</a><a href="#downloads">Downloads</a><a href="#steps">Steps</a><a href="#submission">Submission</a><a href="#assessment">Assessment</a></nav>
-    <div class="handin" id="submission"><h3>What you hand in on 19 December</h3><ul><li><b>The report</b> as one PDF, named <code>AI4101_Project_&lt;TeamName&gt;.pdf</code> (Track D: the paper).</li><li><b>The demo video link</b> (3 minutes at most), inside the report.</li><li><b>The link to your work</b> (app, code or exported scenario), inside the report.</li></ul><p>One member submits on Blackboard for the whole team.</p></div>
   </section>
+
+
+  <nav class="jump" aria-label="On this page"><a href="#tracks">Tracks</a><a href="#ideas">Project ideas</a><a href="#steps">Steps</a><a href="#downloads">Downloads</a><a href="#submission">Submission</a><a href="#faq">FAQ</a><a href="#assessment">Assessment</a></nav>
 
   <div class="msg">
     <p class="callout"><b>Your project does not need to be big.</b> It needs to be meaningful, understandable, and demonstrably working. This is not a programming contest: we mark how well you understand the AI in your work, apply it to a real problem, and show that it works.</p>
     <p class="callout note"><b>Two different things.</b> Using Claude or ChatGPT <b>to write your code</b> is allowed, but it is not the AI in your project. The <i>Use of AI</i> marks go to <b>the AI concept or technique you apply in your solution or investigate in your research experiment</b>: an agent that perceives and acts, a search or optimization method, an AI model it calls, or a model you trained. AI is not only large language models.</p>
-  </div>
-
-  <section class="section-head" id="downloads" aria-labelledby="kit-h">
-    <div class="eyebrow">Your files</div>
-    <h2 id="kit-h">Open these first</h2>
-    <p>The guide is the official reference. This page helps you move through the project; when the two seem to differ, follow the guide.</p>
-  </section>
-  <div class="kit" style="margin-top:-24px">
-    <div class="item">
-      <span class="tag">GUIDE · 3 PAGES</span>
-      <h3>Project guide</h3>
-      <p>The four tracks, what to submit, the rules and how it is marked.</p>
-      <div class="btns">
-        <a class="btn primary" href="AI4101_Project_Guide.pdf" target="_blank" rel="noopener">PDF</a>
-        <a class="btn" href="AI4101_Project_Guide.docx" data-site-only target="_blank" rel="noopener">Word</a>
-      </div>
-    </div>
-    <div class="item">
-      <span class="tag">REPORT · 6 SECTIONS</span>
-      <h3>Report template</h3>
-      <p>About three pages. Track D writes a short paper instead.</p>
-      <div class="btns">
-        <a class="btn primary" href="AI4101_Project_ReportTemplate.docx" data-site-only target="_blank" rel="noopener">Template</a>
-      </div>
-    </div>
-    <div class="item">
-      <span class="tag">REGISTER · THU 10 DEC</span>
-      <h3>Register your team</h3>
-      <p>Members, track and your idea in one line. One form per team.</p>
-      <div class="btns"><a class="btn primary" href="https://uqu.edu.sa/S/DjsJOx" target="_blank" rel="noopener">Register</a></div>
-    </div>
-    <div class="item submit">
-      <span class="tag">SUBMIT · SAT 19 DEC</span>
-      <h3>Submit on Blackboard</h3>
-      <p>One member submits for the whole team: the report PDF, with the video link and the link to your work inside.</p>
-      <div class="btns"><span class="plain">Final exams start the week after.</span></div>
-    </div>
   </div>
 
   <section class="section-head" id="tracks" aria-labelledby="tracks-h">
@@ -315,7 +317,7 @@ nav.jump a:hover{border-color:var(--accent)}
   </section>
   <div class="connect">
     <div class="conn main">
-      <h3>A · Tafsir MCP app <small>LAB 5</small></h3>
+      <h3>A · Tafsir MCP app <small><a href="../lab5/">LAB 5</a></small></h3>
       <ol>
         <li>A mobile app, web page, chat bot or other interface</li>
         <li>Calls at least one Tafsir MCP tool for real</li>
@@ -325,7 +327,7 @@ nav.jump a:hover{border-color:var(--accent)}
       <p class="note">Showing the data alone shows little AI. For the <i>Use of AI</i> marks, do something with it: understand the question and choose the tool, compare sources, find related verses. The server is shared: test with a few requests.</p>
     </div>
     <div class="conn main">
-      <h3>B · Automation <small>LAB 4 · MAKE, N8N OR ZAPIER</small></h3>
+      <h3>B · Automation <small><a href="../lab4/">LAB 4</a> · MAKE, N8N OR ZAPIER</small></h3>
       <ol>
         <li>A real problem for a real user</li>
         <li>At least three modules</li>
@@ -355,9 +357,20 @@ nav.jump a:hover{border-color:var(--accent)}
       <p class="note" style="color:var(--ink-soft)">In the form, choose the closest track and start your idea line with <b>“Own idea:”</b> Choosing the closest track is for registration only. It does not mean you must use that track’s technology. When your instructor approves the idea, they agree with you on how it will be built and submitted, using the same assessment criteria and marks. Good sources are ideas from the course: A* or BFS route finding (Module 3), local search or a genetic algorithm (Module 4), an image classifier like Lab 1.</p>
     </div>
   </div>
+  <div class="start" id="start">
+    <h3>Need a starting point?</h3>
+    <p>Build on a lab you already did instead of starting from zero.</p>
+    <ul>
+      <li><b>Track A</b> <span><a href="../lab5/">Lab 5 · Tafsir MCP</a></span></li>
+      <li><b>Track B</b> <span><a href="../lab4/">Lab 4 · Automation</a></span></li>
+      <li><b>Track C</b> <span>the <a href="../../">course modules</a> and <a href="../">labs</a> that fit your project</span></li>
+      <li><b>Track D</b> <span><a href="../lab3/">Lab 3 · Local search and genetic algorithms</a></span></li>
+      <li><b>Own idea</b> <span><a href="../lab1/">Lab 1</a>, <a href="../lab2/">Lab 2</a> or <a href="../lab3/">Lab 3</a>, depending on the idea</span></li>
+    </ul>
+  </div>
 
-  <details class="ideas" id="ideas">
-    <summary>Project ideas &amp; inspiration</summary>
+  <details class="ideas" id="ideas" open>
+    <summary>Project ideas &amp; inspiration (10)</summary>
     <div class="ideas-body">
       <p>Ideas to spark your own, not a list to choose from. Each shows the problem, the user and the AI concept.</p>
       <div class="idea-grid">
@@ -379,12 +392,90 @@ nav.jump a:hover{border-color:var(--accent)}
     <div class="section-head">
       <div class="eyebrow">The project</div>
       <h2 id="plan-h">Seven steps to Saturday</h2>
-      <p>Tick a step when your team has finished it; the ticks stay in this browser only.</p>
+      <p>Tick a step when you’ve finished it; the ticks stay in this browser only.</p>
     </div>
     <div class="progress"><span><b id="done-count">0</b> of <b id="total-count">7</b> steps done</span><button class="linkbtn" id="reset" type="button">Clear ticks</button></div>
   </section>
 
   <ol class="parts" id="parts" style="margin-top:-24px"></ol>
+
+  <section class="section-head" id="downloads" aria-labelledby="kit-h">
+    <div class="eyebrow">Downloads</div>
+    <h2 id="kit-h">Your files</h2>
+    <p>The guide is the official reference. This page helps you move through the project; when the two seem to differ, follow the guide.</p>
+  </section>
+  <div class="kit" style="margin-top:-24px">
+    <div class="item">
+      <span class="tag">GUIDE · 3 PAGES</span>
+      <h3>Project guide</h3>
+      <p>The four tracks, what to submit, the rules and how it is marked.</p>
+      <div class="btns">
+        <a class="btn primary" href="AI4101_Project_Guide.pdf" target="_blank" rel="noopener">PDF</a>
+        <a class="btn" href="AI4101_Project_Guide.docx" data-site-only target="_blank" rel="noopener">Word</a>
+      </div>
+    </div>
+    <div class="item">
+      <span class="tag">REPORT · 6 SECTIONS</span>
+      <h3>Report template</h3>
+      <p>About three pages. Track D writes a short paper instead.</p>
+      <div class="btns">
+        <a class="btn primary" href="AI4101_Project_ReportTemplate.docx" data-site-only target="_blank" rel="noopener">Template</a>
+      </div>
+    </div>
+    <div class="item">
+      <span class="tag">REGISTER · THU 10 DEC</span>
+      <h3>Register your team</h3>
+      <p>Members, track and your idea in one line. One form per team.</p>
+      <div class="btns"><a class="btn primary" href="https://uqu.edu.sa/S/DjsJOx" target="_blank" rel="noopener">Register</a></div>
+      <p class="plain" style="margin:6px 0 0"><a href="#faq-after">What happens after I register?</a></p>
+    </div>
+    <div class="item submit">
+      <span class="tag">SUBMIT · SAT 19 DEC</span>
+      <h3>Submit on Blackboard</h3>
+      <p>In the project assignment of the AI4101 course on Blackboard. <a href="#submission">What to hand in</a></p>
+      <div class="btns"><span class="plain">Final exams start the week after.</span></div>
+    </div>
+  </div>
+
+  <section class="submit-sec" id="submission" aria-labelledby="handin-h">
+    <div class="section-head"><div class="eyebrow">Saturday 19 December</div><h2 id="handin-h">What you hand in</h2><p>One member submits for the whole team, through the project assignment in the AI4101 course on Blackboard.</p></div>
+    <div class="handin"><ul><li><b>The report</b> as one PDF, named <code>AI4101_Project_&lt;TeamName&gt;.pdf</code> (Track D: the paper).</li><li><b>The demo video link</b> (3 minutes at most), inside the report.</li><li><b>The link to your work</b> (app, code or exported scenario), inside the report.</li></ul></div>
+    <div class="fname-block"><h3>Name the PDF</h3><div class="filename"><code id="fname">AI4101_Project_&lt;TeamName&gt;.pdf</code><button class="btn" type="button" id="copy">Copy</button><span class="copied" id="copied" hidden>Copied</span></div></div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <div class="section-head"><div class="eyebrow">Questions</div><h2 id="faq-h">Frequently asked questions</h2></div>
+    <div class="faq-groups">
+      <div class="faq-group"><h3>Before registration</h3>
+        <details id="faq-team"><summary>What if I don’t have a team?</summary><div class="ans"><p>A team can be one to four students; it does not need four. You can work alone if the scope of your project suits one person. If you need help finding a team, contact your instructor (<a href="#help">Need help?</a>). Track D is individual anyway.</p><p>Team size is not a marking criterion: individual and team projects are marked on the same criteria, so choose a scope that fits your team.</p></div></details>
+      </div>
+      <div class="faq-group"><h3>After registration</h3>
+        <details id="faq-after"><summary>What happens after I register?</summary><div class="ans"><ul>
+          <li>One registration form per team is enough.</li>
+          <li>After you submit, the university forms system shows a confirmation message. It confirms that the form was sent; it does not mean the idea is approved.</li>
+          <li>Tracks A and B: you can start after you register, if your idea meets the track’s requirements. If the idea needs changes, your instructor contacts your team.</li>
+          <li>Track C needs the approval of the Selected Topics instructor, as in the guide.</li>
+          <li>Track D and own ideas need the approval of your AI4101 instructor.</li>
+          <li>While you wait for approval, you can start reading, planning and exploring.</li>
+        </ul></div></details>
+      </div>
+      <div class="faq-group"><h3>During development</h3>
+        <details id="faq-lang"><summary>Which language for the report and the video?</summary><div class="ans"><p>Arabic or English, for both. Technical terms can stay in English inside an Arabic report. What counts is a clear explanation and your understanding of the concepts, not the language you chose. Track D: English is recommended as practice in scientific writing, but it is not required.</p></div></details>
+      </div>
+      <div class="faq-group"><h3>Before submission</h3>
+        <details id="faq-late"><summary>What if something stops me from submitting on time?</summary><div class="ans"><p>The deadline is <b>Saturday 19 December 2026, 11:59 PM, Saudi Arabia time (UTC+3)</b>. Submit early; do not wait for the last minutes. If a technical problem or an exceptional circumstance may stop you from submitting on time, contact your instructor as soon as possible, preferably before the deadline.</p></div></details>
+        <details id="faq-access"><summary>How do I make sure my submission can be opened?</summary><div class="ans"><ul>
+          <li>Upload the video to YouTube as <b>Unlisted</b>, as in the guide.</li>
+          <li>Your work link or project files must be accessible to your instructor when marking.</li>
+          <li>If your GitHub repository is private, give your instructor access or submit a ZIP copy.</li>
+          <li>Your project does not need to be public.</li>
+          <li>Never include API keys, passwords or real personal data.</li>
+          <li>Test public links in a private (Incognito) window, and check access to private files before you submit.</li>
+        </ul></div></details>
+      </div>
+    </div>
+    <div class="help" id="help"><h3>Need help?</h3><p>Stuck choosing an idea, finding a team or building your project? Contact your AI4101 course instructor early; do not wait until it gets hard.</p></div>
+  </section>
 
   <section aria-labelledby="sub-h" class="check" id="assessment">
     <div class="section-head" style="grid-column:1/-1">
@@ -399,14 +490,12 @@ nav.jump a:hover{border-color:var(--accent)}
       <div class="grp"><h4><span>The report</span><span>4</span></h4><ul><li>Clear and complete (2)</li><li>Who did what, AI tools used, limits (2)</li></ul></div>
     </div>
     <div style="display:grid;gap:10px;align-content:start">
-      <h3>Name the PDF</h3>
-      <div class="filename"><code id="fname">AI4101_Project_&lt;TeamName&gt;.pdf</code><button class="btn" type="button" id="copy">Copy</button><span class="copied" id="copied" hidden>Copied</span></div>
       <p class="plain" style="margin:0">A member whose part does not appear in the who-did-what table may receive a different mark. Your instructor may ask any member for a short talk (about 5 minutes) to explain the work; it is not a presentation and not an extra mark.</p>
     </div>
   </section>
 
   <footer>
-    <span>Questions about your idea? Ask your instructor by Thursday 10 December 2026, 23:59.</span>
+    <span>Questions about your idea? <a href="#help">Ask your instructor</a> by Thursday 10 December 2026, 23:59.</span>
     <span class="updated">Last updated: 8 December 2026. The guide is the official reference.</span>
     <span>AI4101 Open Educational Resource · Curated, reviewed, and academically directed by Dr. Ahmad Alhindi · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
   </footer>
@@ -421,13 +510,13 @@ const CONFIG = {
 // One entry per step of the guide. Wording follows the guide; the guide stays the reference.
 const Q = (rows) => `<div class="tablewrap"><table class="problems"><tbody>${rows.map(([a,b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
 const PARTS = [
-  {n:"1", t:"Choose your track", m:"", p:1, goal:"Read the four tracks and the ideas, then agree on one small problem, one user, and the AI inside your solution.", out:[]},
-  {n:"2", t:"Register your team", m:"Thu 10 Dec", p:1, goal:"Up to four members, one track, and your idea in one line, in the UQU registration form (button in Your files).", out:[]},
-  {n:"3", t:"Build it", m:"", p:1, goal:"Small and real: one problem, one user, one thing that works. Check the rules of your track.", out:[]},
-  {n:"4", t:"Test it", m:"", p:3, goal:"Three tests: a normal case, a different input, an edge case. What went in, what you expected, what happened, pass or fail.", out:[["report","Report §4"]]},
-  {n:"5", t:"Record the demo video", m:"3 min max", p:3, goal:"A screen recording from start to end. Upload to YouTube as Unlisted. Blur every token, key or webhook address.", out:[["shot","Video link"]]},
-  {n:"6", t:"Write the report", m:"", p:3, goal:"Use the template, including Connection to AI4101. Fill in who did what, and which AI tools you used and for what. Track D writes the paper instead.", out:[["report","Report §1–6"]]},
-  {n:"7", t:"Submit on Blackboard", m:"Sat 19 Dec", p:1, goal:"One member submits the PDF for the whole team, with the video link and the link to your work inside.", out:[]}
+  {n:"1", acts:[["Tracks", "#tracks"], ["Project ideas", "#ideas"]], t:"Choose your track", m:"", p:1, goal:"Read the four tracks and the ideas, then agree on one small problem, one user, and the AI inside your solution.", out:[]},
+  {n:"2", acts:[["Register", "https://uqu.edu.sa/S/DjsJOx", "ext", "primary"]], extra:"<p class=\"after\"><b>After you register:</b> <a href=\"#faq-after\">what happens next</a></p>", t:"Register your team", m:"Thu 10 Dec", p:1, goal:"Up to four members, one track, and your idea in one line, in the UQU registration form.", out:[]},
+  {n:"3", acts:[["Track rules", "#tracks"], ["Need a starting point?", "#start"]], t:"Build it", m:"", p:1, goal:"Small and real: one problem, one user, one thing that works. Check the rules of your track.", out:[]},
+  {n:"4", acts:[["Report template", "AI4101_Project_ReportTemplate.docx"]], t:"Test it", m:"", p:3, goal:"Three tests: a normal case, a different input, an edge case. What went in, what you expected, what happened, pass or fail.", out:[["report","Report §4"]]},
+  {n:"5", acts:[["Make sure we can open it", "#faq-access"]], t:"Record the demo video", m:"3 min max", p:3, goal:"A screen recording from start to end. Upload to YouTube as Unlisted. Blur every token, key or webhook address.", out:[["shot","Video link"]]},
+  {n:"6", acts:[["Report template", "AI4101_Project_ReportTemplate.docx"]], t:"Write the report", m:"", p:3, goal:"Use the template, including Connection to AI4101. Fill in who did what, and which AI tools you used and for what. Track D writes the paper instead.", out:[["report","Report §1–6"]]},
+  {n:"7", acts:[["What to hand in", "#submission"]], t:"Submit on Blackboard", m:"Sat 19 Dec", p:1, goal:"One member submits the PDF for the whole team, with the video link and the link to your work inside.", out:[]}
 ];
 const KEY = "ai4101_project_steps_v2";
 
@@ -452,8 +541,9 @@ function render() {
         <p class="goal">${esc(x.goal)}</p>
         ${chips ? `<div class="outputs">${chips}</div>` : ""}
         ${x.extra || ""}
+        ${x.acts && x.acts.length ? `<div class="acts">${x.acts.map(([l,h,ext,k]) => `<a class="btn ${k||""}" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}</a>`).join("")}</div>` : ""}
         <div class="row">
-          <label for="chk-${x.n}"><input type="checkbox" id="chk-${x.n}" ${done[x.n] ? "checked" : ""}> Our team has finished this step</label>
+          <label for="chk-${x.n}"><input type="checkbox" id="chk-${x.n}" ${done[x.n] ? "checked" : ""}> I’ve finished this step</label>
           <a href="${esc(CONFIG.guidePdf)}#page=${x.p}" target="_blank" rel="noopener">Guide, page ${x.p}</a>
         </div>
       </div>`;
@@ -509,8 +599,8 @@ function showNow(){
     ${next?`<p class="next">${esc(next)}</p>`:""}`;
   card.hidden=false;
 }
-function openIdeas(){ if(location.hash==="#ideas"){ const d=$("ideas"); if(d) d.open=true; } }
-document.querySelectorAll('nav.jump a[href="#ideas"]').forEach(a=>a.addEventListener("click",()=>{ const d=$("ideas"); if(d) d.open=true; }));
+function openIdeas(){ const id=location.hash.slice(1); const el=id&&document.getElementById(id); if(el&&el.tagName==="DETAILS") el.open=true; }
+document.addEventListener("click",(e)=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; const el=document.getElementById(a.getAttribute("href").slice(1)); if(el&&el.tagName==="DETAILS") el.open=true; });
 window.addEventListener("hashchange",openIdeas); openIdeas();
 showNow(); setInterval(()=>{ const before=[...stepNow].join(); showNow(); if([...stepNow].join()!==before) render(); }, 30000);
 render();

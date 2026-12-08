@@ -249,6 +249,44 @@ nav.jump a:hover{border-color:var(--accent)}
   .count b{font-size:1.15rem}
   .count span:last-child{flex-basis:100%;font-size:.84rem}
 }
+
+/* Journey round: sticky jump nav, step actions, starting points, FAQ, help */
+nav.jump{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--paper);padding-block:8px;margin-block:-8px;border-bottom:1px solid var(--rule)}
+nav.jump::-webkit-scrollbar{display:none}
+nav.jump a{flex:1 0 auto;white-space:nowrap}
+@media (max-height:560px){nav.jump{position:static;border-bottom:0}}
+#tracks,#ideas,#downloads,#steps,#submission,#assessment,#faq,#start,#help,#faq-team,#faq-after,#faq-lang,#faq-late,#faq-access{scroll-margin-top:72px}
+.start{border:1px solid var(--rule);border-radius:10px;background:var(--surface);padding:14px 16px;display:grid;gap:6px}
+.start h3{font-size:1.15rem}
+.start p{margin:0;color:var(--mute);font-size:.9rem}
+.start ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.start li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:.92rem}
+.start li b{min-width:6.5rem;color:var(--ink-soft)}
+.conn small a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts .btn{min-height:40px;font-size:.84rem}
+.after{margin:0;font-size:.88rem;color:var(--ink-soft)}
+.row{gap:6px 14px}
+.row label{min-height:40px}
+.row > a{display:inline-flex;align-items:center;min-height:40px}
+#reset{min-height:40px;padding-inline:6px}
+.submit-sec{display:grid;gap:14px}
+.submit-sec .fname-block{display:grid;gap:10px}
+.faq{display:grid;gap:14px}
+.faq-groups{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));align-items:start}
+.faq-group{display:grid;gap:8px}
+.faq-group h3{font-size:1.05rem;font-family:var(--body);font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.faq details{border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+.faq summary{cursor:pointer;list-style:none;padding:10px 14px;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;color:var(--accent)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:1.2rem;line-height:1;flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq .ans{padding:0 14px 12px;color:var(--ink-soft);font-size:.93rem;display:grid;gap:6px}
+.faq .ans p{margin:0}
+.faq .ans ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.help{border:1px solid var(--rule);border-inline-start:4px solid var(--teal);border-radius:10px;background:var(--teal-soft);padding:12px 16px;display:grid;gap:4px}
+.help h3{font-size:1.15rem;color:var(--teal)}
+.help p{margin:0;color:var(--ink-soft)}
 </style>
 </head>
 <body>
@@ -271,50 +309,14 @@ nav.jump a:hover{border-color:var(--accent)}
     <div class="timeline"><ol class="stages" id="stages"><li data-stage="reg"><b>التسجيل</b><span>حتى الخميس 10 ديسمبر، 11:59 مساءً</span></li><li data-stage="build"><b>البناء والاختبار</b><span>11 – 18 ديسمبر</span></li><li data-stage="submit"><b>يوم التسليم</b><span>السبت 19 ديسمبر، حتى 11:59 مساءً</span></li><li data-stage="after"><b>التصحيح</b><span>بعد 19 ديسمبر</span></li></ol>
     <p class="note">كل الأوقات بتوقيت السعودية.</p></div>
     </div>
-    <nav class="jump" aria-label="في هذي الصفحة"><a href="#tracks">المسارات</a><a href="#ideas">الأفكار</a><a href="#downloads">الملفات والقوالب</a><a href="#steps">خطوات التنفيذ</a><a href="#submission">متطلبات التسليم</a><a href="#assessment">معايير التقييم</a></nav>
-    <div class="handin" id="submission"><h3>إيش تسلّمون يوم 19 ديسمبر</h3><ul><li><b>التقرير</b> ملف <span class="en">PDF</span> واحد باسم <code class="en">AI4101_Project_&lt;TeamName&gt;.pdf</code> (مسار&nbsp;<span class="en">D</span>: الورقة البحثية).</li><li><b>رابط الفيديو</b> (3 دقايق بالكثير) داخل التقرير.</li><li><b>رابط شغلكم</b> (التطبيق أو الكود أو السيناريو) داخل التقرير.</li></ul><p>عضو واحد يسلّم في <span class="en">Blackboard</span> عن الفريق كله.</p></div>
   </section>
+
+
+  <nav class="jump" aria-label="في هذي الصفحة"><a href="#tracks">المسارات</a><a href="#ideas">الأفكار</a><a href="#steps">خطوات التنفيذ</a><a href="#downloads">الملفات والقوالب</a><a href="#submission">متطلبات التسليم</a><a href="#faq">أسئلة شائعة</a><a href="#assessment">معايير التقييم</a></nav>
 
   <div class="msg">
     <p class="callout"><b>مشروعكم ما يحتاج يكون كبير.</b> يحتاج يكون مفيد، ومفهوم، وتقدرون تثبتون إنه يشتغل. هذي مو مسابقة برمجة: نقيّم فهمكم للذكاء الاصطناعي اللي في شغلكم، وكيف طبقتوه على مشكلة حقيقية، وإنه فعلاً يشتغل.</p>
     <p class="callout note"><b>فيه فرق بين شيئين.</b> إنكم تستخدمون <span class="en">Claude</span> أو <span class="en">ChatGPT</span> عشان <b>يكتب لكم الكود</b> مسموح، بس هذا مو الذكاء الاصطناعي حق مشروعكم. درجات استخدام الذكاء الاصطناعي على <b>مفهوم أو تقنية الذكاء الاصطناعي اللي تطبّقونها في الحل، أو تدرسونها في تجربة البحث</b>: وكيل يدرك ويتصرف، أو خوارزمية بحث أو تحسين، أو نموذج ذكاء اصطناعي يستدعيه الحل، أو نموذج دربتوه. والذكاء الاصطناعي مو بس النماذج اللغوية.</p>
-  </div>
-
-  <section class="section-head" id="downloads" aria-labelledby="kit-h">
-    <div class="eyebrow">ملفاتكم</div>
-    <h2 id="kit-h">افتحوها أول</h2>
-    <p>الدليل بالإنجليزي هو المرجع الرسمي. هذي الصفحة تسهّل عليكم المشوار، وإذا لقيتوا اختلاف بينها وبين الدليل، امشوا على الدليل.</p>
-  </section>
-  <div class="kit" style="margin-top:-24px">
-    <div class="item">
-      <span class="tag">الدليل · 3 صفحات</span>
-      <h3>دليل المشروع (بالإنجليزي)</h3>
-      <p>المسارات الأربعة، وإيش تسلّمون، والقواعد، وكيف تنحسب الدرجة.</p>
-      <div class="btns">
-        <a class="btn primary" href="../AI4101_Project_Guide.pdf" target="_blank" rel="noopener"><span class="en">PDF</span></a>
-        <a class="btn" href="../AI4101_Project_Guide.docx" data-site-only target="_blank" rel="noopener"><span class="en">Word</span></a>
-      </div>
-    </div>
-    <div class="item">
-      <span class="tag">التقرير · 6 أقسام</span>
-      <h3>قالب التقرير</h3>
-      <p>تقريباً ثلاث صفحات. مسار <span class="en">D</span> يكتب ورقة بحثية بداله.</p>
-      <div class="btns">
-        <a class="btn primary" href="../AI4101_Project_ReportTemplate.docx" data-site-only target="_blank" rel="noopener">القالب</a>
-      </div>
-    </div>
-    <div class="item">
-      <span class="tag">التسجيل · الخميس 10 ديسمبر</span>
-      <h3>سجّلوا فريقكم</h3>
-      <p>أسماء الأعضاء، والمسار، وفكرتكم في سطر. نموذج واحد لكل فريق.</p>
-      <div class="btns"><a class="btn primary" href="https://uqu.edu.sa/S/DjsJOx" target="_blank" rel="noopener">سجّل فريقك</a></div>
-    </div>
-    <div class="item submit">
-      <span class="tag">التسليم · السبت 19 ديسمبر</span>
-      <h3>سلّموا في <span class="en">Blackboard</span></h3>
-      <p>واحد من الفريق يسلّم عن الكل: ملف التقرير <span class="en">PDF</span>، وداخله رابط الفيديو ورابط شغلكم.</p>
-      <div class="btns"><span class="plain">بعدها على طول تبدأ الاختبارات النهائية.</span></div>
-    </div>
   </div>
 
   <section class="section-head" id="tracks" aria-labelledby="tracks-h">
@@ -324,7 +326,7 @@ nav.jump a:hover{border-color:var(--accent)}
   </section>
   <div class="connect">
     <div class="conn main">
-      <h3><span class="en">A</span> · تطبيق مع <span class="en">Tafsir MCP</span> <small>المعمل 5</small></h3>
+      <h3><span class="en">A</span> · تطبيق مع <span class="en">Tafsir MCP</span> <small><a href="../../lab5/">المعمل 5</a></small></h3>
       <ol>
         <li>تطبيق جوال، أو صفحة ويب، أو بوت محادثة، أو أي واجهة</li>
         <li>يستدعي أداة وحدة على الأقل من <span class="en">Tafsir MCP</span> فعلاً</li>
@@ -334,7 +336,7 @@ nav.jump a:hover{border-color:var(--accent)}
       <p class="note">عرض البيانات بس ما يبيّن ذكاء كثير. عشان درجات استخدام الذكاء الاصطناعي، خلّوا التطبيق يسوي شي بالبيانات: يفهم سؤال المستخدم ويختار الأداة المناسبة، أو يقارن بين مصدرين، أو يلقى آيات مرتبطة. والخادم مشترك: جرّبوا بطلبات قليلة.</p>
     </div>
     <div class="conn main">
-      <h3><span class="en">B</span> · أتمتة <small>المعمل 4 · <span class="en">Make</span> أو <span class="en">n8n</span> أو <span class="en">Zapier</span></small></h3>
+      <h3><span class="en">B</span> · أتمتة <small><a href="../../lab4/">المعمل 4</a> · <span class="en">Make</span> أو <span class="en">n8n</span> أو <span class="en">Zapier</span></small></h3>
       <ol>
         <li>مشكلة حقيقية لمستخدم حقيقي</li>
         <li>ثلاث خطوات (<span class="en">modules</span>) على الأقل</li>
@@ -364,9 +366,20 @@ nav.jump a:hover{border-color:var(--accent)}
       <p class="note" style="color:var(--ink-soft)">في النموذج اختاروا أقرب مسار لفكرتكم، وابدأوا سطر الفكرة بـ <b>«فكرة خاصة:»</b> اختيار أقرب مسار للتسجيل بس، وما يعني إنكم لازم تستخدمون تقنية المسار. لما يوافق الدكتور على الفكرة، يتفق معكم على طريقة التنفيذ والتسليم، بنفس معايير التقييم والدرجات المعتمدة. وأحسن الأفكار من اللي أخذناه في المقرر: إيجاد مسار بـ <span class="en">A*</span> أو <span class="en">BFS</span> (الوحدة 3)، أو <span class="en">local search</span> أو خوارزمية جينية (الوحدة 4)، أو مصنّف صور زي المعمل 1.</p>
     </div>
   </div>
+  <div class="start" id="start">
+    <h3>من وين تبدأون؟</h3>
+    <p>ابنوا على معمل سوّيتوه قبل، بدل ما تبدأون من الصفر.</p>
+    <ul>
+      <li><b>المسار <span class="en">A</span></b> <span><a href="../../lab5/">المعمل 5 · <span class="en">Tafsir MCP</span></a></span></li>
+      <li><b>المسار <span class="en">B</span></b> <span><a href="../../lab4/">المعمل 4 · الأتمتة</a></span></li>
+      <li><b>المسار <span class="en">C</span></b> <span><a href="../../../">وحدات المقرر</a> و<a href="../../">المعامل</a> اللي تناسب مشروعكم</span></li>
+      <li><b>المسار <span class="en">D</span></b> <span><a href="../../lab3/">المعمل 3 · <span class="en">Local search</span> والخوارزمية الجينية</a></span></li>
+      <li><b>الفكرة الخاصة</b> <span><a href="../../lab1/">المعمل 1</a> أو <a href="../../lab2/">المعمل 2</a> أو <a href="../../lab3/">المعمل 3</a>، حسب الفكرة</span></li>
+    </ul>
+  </div>
 
-  <details class="ideas" id="ideas">
-    <summary>أفكار وإلهام للمشاريع</summary>
+  <details class="ideas" id="ideas" open>
+    <summary>أفكار وإلهام للمشاريع (10)</summary>
     <div class="ideas-body">
       <p>أفكار تفتح لكم الباب، مو قائمة لازم تختارون منها. كل فكرة فيها المشكلة والمستفيد ومفهوم الذكاء الاصطناعي.</p>
       <div class="idea-grid">
@@ -388,12 +401,90 @@ nav.jump a:hover{border-color:var(--accent)}
     <div class="section-head">
       <div class="eyebrow">المشروع</div>
       <h2 id="plan-h">سبع خطوات لين السبت</h2>
-      <p>علّموا الخطوة لما يخلّصها فريقكم، والعلامات تنحفظ في هذا المتصفح بس.</p>
+      <p>علّموا الخطوة لما تخلّصونها، والعلامات تنحفظ في هذا المتصفح بس.</p>
     </div>
     <div class="progress"><span><b id="done-count">0</b> من <b id="total-count">7</b> خطوات خلصت</span><button class="linkbtn" id="reset" type="button">امسح العلامات</button></div>
   </section>
 
   <ol class="parts" id="parts" style="margin-top:-24px"></ol>
+
+  <section class="section-head" id="downloads" aria-labelledby="kit-h">
+    <div class="eyebrow">الملفات والقوالب</div>
+    <h2 id="kit-h">ملفاتكم</h2>
+    <p>الدليل بالإنجليزي هو المرجع الرسمي. هذي الصفحة تسهّل عليكم المشوار، وإذا لقيتوا اختلاف بينها وبين الدليل، امشوا على الدليل.</p>
+  </section>
+  <div class="kit" style="margin-top:-24px">
+    <div class="item">
+      <span class="tag">الدليل · 3 صفحات</span>
+      <h3>دليل المشروع (بالإنجليزي)</h3>
+      <p>المسارات الأربعة، وإيش تسلّمون، والقواعد، وكيف تنحسب الدرجة.</p>
+      <div class="btns">
+        <a class="btn primary" href="../AI4101_Project_Guide.pdf" target="_blank" rel="noopener"><span class="en">PDF</span></a>
+        <a class="btn" href="../AI4101_Project_Guide.docx" data-site-only target="_blank" rel="noopener"><span class="en">Word</span></a>
+      </div>
+    </div>
+    <div class="item">
+      <span class="tag">التقرير · 6 أقسام</span>
+      <h3>قالب التقرير</h3>
+      <p>تقريباً ثلاث صفحات. مسار <span class="en">D</span> يكتب ورقة بحثية بداله.</p>
+      <div class="btns">
+        <a class="btn primary" href="../AI4101_Project_ReportTemplate.docx" data-site-only target="_blank" rel="noopener">القالب</a>
+      </div>
+    </div>
+    <div class="item">
+      <span class="tag">التسجيل · الخميس 10 ديسمبر</span>
+      <h3>سجّلوا فريقكم</h3>
+      <p>أسماء الأعضاء، والمسار، وفكرتكم في سطر. نموذج واحد لكل فريق.</p>
+      <div class="btns"><a class="btn primary" href="https://uqu.edu.sa/S/DjsJOx" target="_blank" rel="noopener">سجّلوا فريقكم</a></div>
+      <p class="plain" style="margin:6px 0 0"><a href="#faq-after">إيش يصير بعد ما أسجّل؟</a></p>
+    </div>
+    <div class="item submit">
+      <span class="tag">التسليم · السبت 19 ديسمبر</span>
+      <h3>سلّموا في <span class="en">Blackboard</span></h3>
+      <p>في مهمة المشروع داخل مقرر <span class="en">AI4101</span> على <span class="en">Blackboard</span>. <a href="#submission">إيش تسلّمون</a></p>
+      <div class="btns"><span class="plain">بعدها على طول تبدأ الاختبارات النهائية.</span></div>
+    </div>
+  </div>
+
+  <section class="submit-sec" id="submission" aria-labelledby="handin-h">
+    <div class="section-head"><div class="eyebrow">السبت 19 ديسمبر</div><h2 id="handin-h">إيش تسلّمون</h2><p>عضو واحد يسلّم عن الفريق كله، في مهمة المشروع داخل مقرر <span class="en">AI4101</span> على <span class="en">Blackboard</span>.</p></div>
+    <div class="handin"><ul><li><b>التقرير</b> ملف <span class="en">PDF</span> واحد باسم <code class="en">AI4101_Project_&lt;TeamName&gt;.pdf</code> (مسار&nbsp;<span class="en">D</span>: الورقة البحثية).</li><li><b>رابط الفيديو</b> (3 دقايق بالكثير) داخل التقرير.</li><li><b>رابط شغلكم</b> (التطبيق أو الكود أو السيناريو) داخل التقرير.</li></ul></div>
+    <div class="fname-block"><h3>اسم ملف التقرير</h3><div class="filename"><code id="fname">AI4101_Project_&lt;TeamName&gt;.pdf</code><button class="btn" type="button" id="copy">انسخ</button><span class="copied" id="copied" hidden>انتسخ</span></div></div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <div class="section-head"><div class="eyebrow">أسئلة</div><h2 id="faq-h">أسئلة شائعة</h2></div>
+    <div class="faq-groups">
+      <div class="faq-group"><h3>قبل التسجيل</h3>
+        <details id="faq-team"><summary>إيش أسوي إذا ما لقيت فريق؟</summary><div class="ans"><p>الفريق من طالب واحد إلى أربعة طلاب، وما يشترط يكونون أربعة. تقدر تشتغل لحالك إذا كان نطاق المشروع يناسب شخص واحد. وإذا تحتاج مساعدة تلاقي فريق، تواصل مع مدرس المقرر (<a href="#help">تحتاجون مساعدة؟</a>). والمسار <span class="en">D</span> فردي أصلاً.</p><p>عدد أعضاء الفريق مو من معايير التقييم: المشروع الفردي والجماعي يتقيّمون بنفس المعايير، فاختاروا نطاق يناسب فريقكم.</p></div></details>
+      </div>
+      <div class="faq-group"><h3>بعد التسجيل</h3>
+        <details id="faq-after"><summary>إيش يصير بعد ما أسجّل؟</summary><div class="ans"><ul>
+          <li>يكفي نموذج تسجيل واحد لكل فريق.</li>
+          <li>بعد الإرسال تطلع لكم رسالة تأكيد من نظام نماذج الجامعة. هذي تأكّد إن النموذج وصل، وما تعني إن الفكرة اعتُمدت.</li>
+          <li>المساران <span class="en">A</span> و<span class="en">B</span>: تقدرون تبدأون بعد التسجيل، إذا كانت فكرتكم ضمن شروط المسار. وإذا الفكرة تحتاج تعديل، يتواصل معكم مدرس المقرر.</li>
+          <li>المسار <span class="en">C</span> يحتاج موافقة مدرس مقرر <span class="en">Selected Topics</span>، زي ما في الدليل.</li>
+          <li>المسار <span class="en">D</span> والفكرة الخاصة يحتاجون موافقة مدرس <span class="en">AI4101</span>.</li>
+          <li>وأنتم تنتظرون الموافقة، تقدرون تبدأون بالقراءة والتخطيط والاستكشاف.</li>
+        </ul></div></details>
+      </div>
+      <div class="faq-group"><h3>أثناء التنفيذ</h3>
+        <details id="faq-lang"><summary>بأي لغة نكتب التقرير ونسجّل الفيديو؟</summary><div class="ans"><p>بالعربي أو بالإنجليزي، للاثنين. وتقدرون تخلّون المصطلحات التقنية بالإنجليزي داخل التقرير العربي. المهم وضوح الشرح وفهمكم للمفاهيم، مو اللغة اللي اخترتوها. والمسار <span class="en">D</span>: نفضّل الإنجليزي عشان تتدربون على الكتابة العلمية، بس مو شرط.</p></div></details>
+      </div>
+      <div class="faq-group"><h3>قبل التسليم</h3>
+        <details id="faq-late"><summary>إيش أسوي إذا صار شي يمنعني أسلّم في الموعد؟</summary><div class="ans"><p>آخر موعد للتسليم <b>السبت 19 ديسمبر 2026، الساعة 11:59 مساءً بتوقيت السعودية (<span class="en">UTC+3</span>)</b>. سلّموا بدري ولا تنتظرون آخر الدقايق. وإذا صارت مشكلة تقنية أو ظرف استثنائي ممكن يمنعكم تسلّمون في الموعد، تواصلوا مع مدرس المقرر بأسرع وقت، ويفضّل قبل ما يخلص الموعد.</p></div></details>
+        <details id="faq-access"><summary>كيف أتأكد إن الدكتور يقدر يفتح مشروعي؟</summary><div class="ans"><ul>
+          <li>ارفعوا الفيديو على <span class="en">YouTube</span> كـ <span class="en">Unlisted</span>، زي ما في الدليل.</li>
+          <li>رابط شغلكم أو ملفات المشروع لازم يقدر مدرس المقرر يفتحها وقت التصحيح.</li>
+          <li>إذا مستودع <span class="en">GitHub</span> خاص، أعطوا المدرس صلاحية الوصول أو سلّموا نسخة <span class="en">ZIP</span>.</li>
+          <li>ما يشترط تنشرون المشروع للعامة.</li>
+          <li>لا ترفقون مفاتيح <span class="en">API</span> ولا كلمات مرور ولا بيانات شخصية حقيقية.</li>
+          <li>جرّبوا الروابط العامة في نافذة التصفح الخفي (<span class="en">Incognito</span>)، وتأكدوا من صلاحيات الملفات الخاصة قبل التسليم.</li>
+        </ul></div></details>
+      </div>
+    </div>
+    <div class="help" id="help"><h3>تحتاجون مساعدة؟</h3><p>محتارين في اختيار الفكرة، أو ما لقيتوا فريق، أو واجهتكم صعوبة في التنفيذ؟ تواصلوا مع مدرس المقرر بدري، ولا تنتظرون لين تصعب الأمور.</p></div>
+  </section>
 
   <section aria-labelledby="sub-h" class="check" id="assessment">
     <div class="section-head" style="grid-column:1/-1">
@@ -408,14 +499,12 @@ nav.jump a:hover{border-color:var(--accent)}
       <div class="grp"><h4><span>التقرير</span><span>4</span></h4><ul><li>واضح وكامل (2)</li><li>مين سوّى إيش، وأدوات الذكاء الاصطناعي، والحدود (2)</li></ul></div>
     </div>
     <div style="display:grid;gap:10px;align-content:start">
-      <h3>اسم ملف التقرير</h3>
-      <div class="filename"><code id="fname">AI4101_Project_&lt;TeamName&gt;.pdf</code><button class="btn" type="button" id="copy">انسخ</button><span class="copied" id="copied" hidden>انتسخ</span></div>
       <p class="plain" style="margin:0">العضو اللي ما يبان دوره في جدول «مين سوّى إيش»، ممكن تختلف درجته عن باقي الفريق. والدكتور ممكن يطلب من أي عضو نقاش قصير (حوالي 5 دقايق) يشرح فيه الشغل، وهذا مو عرض تقديمي ولا عليه درجة.</p>
     </div>
   </section>
 
   <footer>
-    <span>عندكم سؤال عن فكرتكم؟ اسألوا الدكتور حتى الخميس 10 ديسمبر 2026، الساعة 11:59 مساءً.</span>
+    <span>عندكم سؤال عن فكرتكم؟ <a href="#help">اسألوا الدكتور</a> حتى الخميس 10 ديسمبر 2026، الساعة 11:59 مساءً.</span>
     <span class="updated">آخر تحديث: 8 ديسمبر 2026. الدليل بالإنجليزي هو المرجع الرسمي.</span>
     <span>مورد تعليمي مفتوح لمقرر <span class="en">AI4101</span> · اختيار ومراجعة وتوجيه أكاديمي: د. أحمد الهندي · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><span class="en">CC BY 4.0</span></a></span>
   </footer>
@@ -430,13 +519,13 @@ const CONFIG = {
 // One entry per step of the guide. Wording follows the guide; the guide stays the reference.
 const Q = (rows) => `<div class="tablewrap"><table class="problems"><tbody>${rows.map(([a,b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
 const PARTS = [
-  {n:"1", t:"اختاروا مساركم", m:"", p:1, goal:"اقرؤوا المسارات الأربعة والأفكار، وبعدين اتفقوا على مشكلة صغيرة وحدة، ومستخدم واحد، والذكاء الاصطناعي اللي داخل الحل.", out:[]},
-  {n:"2", t:"سجّلوا فريقكم", m:"الخميس 10 ديسمبر", p:1, goal:"أربعة أعضاء بالكثير، ومسار واحد، وفكرتكم في سطر، في نموذج الجامعة (زر «سجّل فريقك» فوق في ملفاتكم).", out:[]},
-  {n:"3", t:"ابنوه", m:"", p:1, goal:"صغير وحقيقي: مشكلة وحدة، مستخدم واحد، وشي واحد يشتغل. وراجعوا شروط مساركم.", out:[]},
-  {n:"4", t:"جرّبوه", m:"", p:3, goal:"ثلاث تجارب: حالة عادية، ومدخل مختلف، وحالة طرفية. إيش دخل، وإيش كنتوا متوقعين، وإيش صار، ونجحت ولا لا.", out:[["report","التقرير، القسم 4"]]},
-  {n:"5", t:"صوّروا الفيديو", m:"3 دقايق بالكثير", p:3, goal:"تسجيل شاشة من البداية للنهاية. ارفعوه على YouTube كـ Unlisted، وغطّوا أي token أو key أو رابط webhook.", out:[["shot","رابط الفيديو"]]},
-  {n:"6", t:"اكتبوا التقرير", m:"", p:3, goal:"استخدموا القالب، ومعه قسم Connection to AI4101. عبّوا جدول مين سوّى إيش، وإيش أدوات الذكاء الاصطناعي اللي استخدمتوها وفي إيش. مسار D يكتب الورقة بداله.", out:[["report","التقرير كامل"]]},
-  {n:"7", t:"سلّموا في Blackboard", m:"السبت 19 ديسمبر", p:1, goal:"واحد من الفريق يسلّم ملف PDF عن الكل، وداخله رابط الفيديو ورابط شغلكم.", out:[]}
+  {n:"1", acts:[["المسارات", "#tracks"], ["الأفكار", "#ideas"]], t:"اختاروا مساركم", m:"", p:1, goal:"اقرؤوا المسارات الأربعة والأفكار، وبعدين اتفقوا على مشكلة صغيرة وحدة، ومستخدم واحد، والذكاء الاصطناعي اللي داخل الحل.", out:[]},
+  {n:"2", acts:[["سجّلوا فريقكم", "https://uqu.edu.sa/S/DjsJOx", "ext", "primary"]], extra:"<p class=\"after\"><b>بعد التسجيل:</b> <a href=\"#faq-after\">إيش يصير بعدها</a></p>", t:"سجّلوا فريقكم", m:"الخميس 10 ديسمبر", p:1, goal:"أربعة أعضاء بالكثير، ومسار واحد، وفكرتكم في سطر، في نموذج الجامعة.", out:[]},
+  {n:"3", acts:[["شروط المسارات", "#tracks"], ["من وين تبدأون؟", "#start"]], t:"ابنوه", m:"", p:1, goal:"صغير وحقيقي: مشكلة وحدة، مستخدم واحد، وشي واحد يشتغل. وراجعوا شروط مساركم.", out:[]},
+  {n:"4", acts:[["قالب التقرير", "../AI4101_Project_ReportTemplate.docx"]], t:"جرّبوه", m:"", p:3, goal:"ثلاث تجارب: حالة عادية، ومدخل مختلف، وحالة طرفية. إيش دخل، وإيش كنتوا متوقعين، وإيش صار، ونجحت ولا لا.", out:[["report","التقرير، القسم 4"]]},
+  {n:"5", acts:[["تأكدوا إن الدكتور يقدر يفتحه", "#faq-access"]], t:"صوّروا الفيديو", m:"3 دقايق بالكثير", p:3, goal:"تسجيل شاشة من البداية للنهاية. ارفعوه على YouTube كـ Unlisted، وغطّوا أي token أو key أو رابط webhook.", out:[["shot","رابط الفيديو"]]},
+  {n:"6", acts:[["قالب التقرير", "../AI4101_Project_ReportTemplate.docx"]], t:"اكتبوا التقرير", m:"", p:3, goal:"استخدموا القالب، ومعه قسم Connection to AI4101. عبّوا جدول مين سوّى إيش، وإيش أدوات الذكاء الاصطناعي اللي استخدمتوها وفي إيش. مسار D يكتب الورقة بداله.", out:[["report","التقرير كامل"]]},
+  {n:"7", acts:[["إيش تسلّمون", "#submission"]], t:"سلّموا في Blackboard", m:"السبت 19 ديسمبر", p:1, goal:"واحد من الفريق يسلّم ملف PDF عن الكل، وداخله رابط الفيديو ورابط شغلكم.", out:[]}
 ];
 const KEY = "ai4101_project_steps_v2";
 
@@ -461,8 +550,9 @@ function render() {
         <p class="goal">${esc(x.goal)}</p>
         ${chips ? `<div class="outputs">${chips}</div>` : ""}
         ${x.extra || ""}
+        ${x.acts && x.acts.length ? `<div class="acts">${x.acts.map(([l,h,ext,k]) => `<a class="btn ${k||""}" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}</a>`).join("")}</div>` : ""}
         <div class="row">
-          <label for="chk-${x.n}"><input type="checkbox" id="chk-${x.n}" ${done[x.n] ? "checked" : ""}> فريقنا خلّص هذي الخطوة</label>
+          <label for="chk-${x.n}"><input type="checkbox" id="chk-${x.n}" ${done[x.n] ? "checked" : ""}> خلّصت هذي الخطوة</label>
           <a href="${esc(CONFIG.guidePdf)}#page=${x.p}" target="_blank" rel="noopener">الدليل، صفحة ${x.p}</a>
         </div>
       </div>`;
@@ -519,8 +609,8 @@ function showNow(){
     ${next?`<p class="next">${esc(next)}</p>`:""}`;
   card.hidden=false;
 }
-function openIdeas(){ if(location.hash==="#ideas"){ const d=$("ideas"); if(d) d.open=true; } }
-document.querySelectorAll('nav.jump a[href="#ideas"]').forEach(a=>a.addEventListener("click",()=>{ const d=$("ideas"); if(d) d.open=true; }));
+function openIdeas(){ const id=location.hash.slice(1); const el=id&&document.getElementById(id); if(el&&el.tagName==="DETAILS") el.open=true; }
+document.addEventListener("click",(e)=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; const el=document.getElementById(a.getAttribute("href").slice(1)); if(el&&el.tagName==="DETAILS") el.open=true; });
 window.addEventListener("hashchange",openIdeas); openIdeas();
 showNow(); setInterval(()=>{ const before=[...stepNow].join(); showNow(); if([...stepNow].join()!==before) render(); }, 30000);
 render();
