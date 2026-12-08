@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشروع AI4101 الجماعي</title>
+<meta name="description" content="المشروع الجماعي لمقرر AI4101: أربعة مسارات (تطبيق مع Tafsir MCP، أتمتة، مشروع Selected Topics، ورقة بحثية)، والتسليم في Blackboard يوم السبت 19 ديسمبر 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --paper:#FAF7F2; --surface:#FFFFFF; --ink:#221A33; --ink-soft:#4A4258; --mute:#6B6378; --rule:#E4DCCF;
+  --accent:#3D2A6B; --accent-soft:#ECE7F6; --on-accent:#FFFFFF;
+  --gold:#8F6230; --gold-line:#D4A574; --gold-soft:#F6EBDD;
+  --teal:#23615C; --teal-soft:#DDEEEB;
+  --rose:#8E2F45; --rose-soft:#F6E3E7;
+  --seg-a:#3D2A6B; --seg-b:#6A55A0;
+  --display:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#15111D; --surface:#1E1929; --ink:#EEE9F5; --ink-soft:#CFC7DC; --mute:#A99FB8; --rule:#342C44;
+    --accent:#C3B3F0; --accent-soft:#2B2340; --on-accent:#15111D;
+    --gold:#E2B887; --gold-line:#B98A57; --gold-soft:#33291E;
+    --teal:#86CBC2; --teal-soft:#1B3331; --rose:#F0A3B4; --rose-soft:#3A2129;
+    --seg-a:#8F7BD0; --seg-b:#5C4A92;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#15111D; --surface:#1E1929; --ink:#EEE9F5; --ink-soft:#CFC7DC; --mute:#A99FB8; --rule:#342C44;
+  --accent:#C3B3F0; --accent-soft:#2B2340; --on-accent:#15111D;
+  --gold:#E2B887; --gold-line:#B98A57; --gold-soft:#33291E;
+  --teal:#86CBC2; --teal-soft:#1B3331; --rose:#F0A3B4; --rose-soft:#3A2129;
+  --seg-a:#8F7BD0; --seg-b:#5C4A92;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.75;padding-inline:16px;padding-block:28px 56px}
+.wrap{max-width:920px;margin:0 auto;display:grid;gap:40px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold-line);outline-offset:2px;border-radius:4px}
+code,.mono{font-family:var(--mono);font-size:.88em}
+h1,h2,h3{font-family:var(--display);color:var(--accent);text-wrap:balance;margin:0;line-height:1.35;font-weight:700}
+h2{font-size:1.8rem;font-weight:600}
+h3{font-size:1.3rem;font-weight:600}
+.eyebrow{font-size:.85rem;font-weight:600;color:var(--gold)}
+.section-head{display:grid;gap:4px}
+.section-head p{margin:0;color:var(--mute);max-width:65ch}
+
+/* Header */
+header{display:grid;gap:14px;border-bottom:2px solid var(--gold-line);padding-bottom:22px}
+header h1{font-size:clamp(2.3rem,6vw,3.4rem);font-weight:700}
+.subtitle{font-family:var(--display);font-size:1.35rem;color:var(--ink-soft);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.facts li{border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.88rem;color:var(--ink-soft)}
+.facts b{color:var(--ink);font-weight:600}
+.note{font-size:.9rem;color:var(--mute);margin:0;max-width:70ch}
+
+/* Kit */
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.item{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px;display:grid;grid-template-rows:auto auto 1fr auto;gap:6px}
+.item .tag{font-size:.8rem;color:var(--mute);font-weight:600}
+.item h3{font-size:1.2rem}
+.item p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:.86rem;border-radius:6px;padding:7px 11px;border:1px solid var(--accent);color:var(--accent);background:transparent;cursor:pointer;font-family:var(--body)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn:hover{filter:brightness(1.08)}
+.item.submit{border-color:var(--gold-line);background:var(--gold-soft)}
+.plain{font-size:.86rem;color:var(--ink-soft)}
+
+/* Time ribbon */
+.ribbon{display:grid;gap:8px}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:var(--surface)}
+.seg{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono);font-size:.78rem;font-weight:600;min-width:0;border-right:1px solid var(--paper);text-decoration:none}
+.seg:nth-child(odd){background:var(--seg-a)} .seg:nth-child(even){background:var(--seg-b)}
+.seg.done{background:var(--teal)!important}
+.seg.spare{background:transparent!important;color:var(--mute);border-right:0}
+.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.74rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.progress{font-size:.9rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.progress b{font-variant-numeric:tabular-nums}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;font-size:.86rem}
+
+/* Parts */
+.parts{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--rule)}
+.part{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding-block:18px;border-bottom:1px solid var(--rule)}
+.num{font-family:var(--display);font-size:2.2rem;font-weight:700;color:var(--gold-line);line-height:1;text-align:left;font-variant-numeric:tabular-nums}
+.part.is-done .num{color:var(--teal)}
+.part-body{display:grid;gap:8px;min-width:0}
+.part-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.part-top h3{font-size:1.35rem}
+.mins{font-size:.85rem;color:var(--mute);font-weight:600}
+.goal{margin:0;max-width:65ch;color:var(--ink-soft)}
+.outputs{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;font-weight:600;border-radius:4px;padding:2px 8px;line-height:1.6}
+.chip.todo{background:var(--accent-soft);color:var(--accent)}
+.chip.shot{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
+.chip.report{background:var(--teal-soft);color:var(--teal)}
+.chip.paper{background:var(--rose-soft);color:var(--rose)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.86rem}
+.row label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--ink-soft)}
+.row input{width:18px;height:18px;accent-color:var(--teal)}
+figure{margin:4px 0 0;display:grid;gap:6px}
+figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}
+figcaption{font-size:.84rem;color:var(--mute)}
+
+/* Checklist */
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.check ul{margin:0;padding-inline-start:1.1em;display:grid;gap:6px;color:var(--ink-soft)}
+.filename{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.filename code{color:var(--accent);word-break:break-all}
+.copied{font-size:.8rem;color:var(--teal)}
+
+footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:var(--mute);display:grid;gap:4px}
+
+@media (max-width:760px){
+  .kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .check{grid-template-columns:1fr}
+}
+@media (max-width:460px){
+  .kit{grid-template-columns:1fr}
+  .part{grid-template-columns:40px minmax(0,1fr);gap:10px}
+  .num{font-size:1.7rem}
+  .seg{font-size:.66rem}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.back{font-size:.88rem;text-decoration:none;font-weight:600}
+.back:hover{text-decoration:underline}
+.btn.off{opacity:.45;cursor:not-allowed}
+.chip.video{background:var(--rose-soft);color:var(--rose)}
+.chip.opt{background:transparent;color:var(--mute);border:1px dashed var(--rule)}
+.problems{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:4px}
+.problems th,.problems td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.problems th{font-weight:600;color:var(--ink);background:var(--accent-soft)}
+.tablewrap{overflow-x:auto}
+.callout{background:var(--gold-soft);border-left:3px solid var(--gold-line);border-radius:6px;padding:10px 14px;font-size:.9rem;color:var(--ink-soft);max-width:70ch}
+#mcpurl{font-size:.8rem;white-space:normal;word-break:normal;overflow-wrap:normal;display:block;max-width:100%}
+.item .filename{min-width:0;max-width:100%;overflow:hidden}
+.connect{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-24px}
+.conn{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px;display:grid;gap:8px;align-content:start}
+.conn.main{border-color:var(--gold-line)}
+.watch{display:grid;gap:14px}
+.watch video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--rule);background:#0e1530}
+.conn h3{font-size:1.2rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.conn h3 small{font-family:var(--mono);font-size:.72rem;color:var(--mute);font-weight:400;letter-spacing:.04em}
+.conn ol{margin:0;padding-inline-start:1.3em;display:grid;gap:4px;font-size:.9rem;color:var(--ink-soft)}
+.conn .note{margin:0;font-size:.84rem;color:var(--mute)}
+@media (max-width:720px){.connect{grid-template-columns:1fr}}
+.lang{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.conn h3 small{font-family:var(--body);font-size:.8rem;letter-spacing:0}
+.en{font-family:"Inter",system-ui,sans-serif;unicode-bidi:isolate;direction:ltr}
+code{unicode-bidi:isolate;direction:ltr}
+.filename code{direction:ltr}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="lang"><a class="back" href="../../">→ كل المعامل</a><a class="back" href="../" lang="en" hreflang="en">English</a></div>
+    <div class="eyebrow"><span class="en">AI4101</span> · مبادئ الذكاء الاصطناعي · المشروع الجماعي · <span class="en">20%</span></div>
+    <h1>سوّوا شي يفيد بالذكاء الاصطناعي</h1>
+    <p class="subtitle">اختاروا مسار واحد من الأربعة، ابنوه، وورّونا إنه يشتغل</p>
+    <ul class="facts">
+      <li>الفريق <b>4</b> بالكثير</li>
+      <li>سجّلوا قبل <b>الخميس 10 ديسمبر</b></li>
+      <li>التسليم في <b><span class="en">Blackboard</span></b> يوم <b>السبت 19 ديسمبر 2026</b></li>
+      <li><b>فيديو</b> بدل العرض التقديمي</li>
+    </ul>
+  </header>
+
+  <section class="section-head" aria-labelledby="kit-h">
+    <div class="eyebrow">ملفاتكم</div>
+    <h2 id="kit-h">افتحوها أول</h2>
+    <p>الدليل بالإنجليزي هو المرجع الرسمي. هذي الصفحة تسهّل عليكم المشوار، وإذا لقيتوا اختلاف بينها وبين الدليل، امشوا على الدليل.</p>
+  </section>
+  <div class="kit" style="margin-top:-24px">
+    <div class="item">
+      <span class="tag">الدليل · 3 صفحات</span>
+      <h3>دليل المشروع (بالإنجليزي)</h3>
+      <p>المسارات الأربعة، وإيش تسلّمون، والقواعد، وكيف تنحسب الدرجة.</p>
+      <div class="btns">
+        <a class="btn primary" href="../AI4101_Project_Guide.pdf" target="_blank" rel="noopener"><span class="en">PDF</span></a>
+        <a class="btn" href="../AI4101_Project_Guide.docx" data-site-only target="_blank" rel="noopener"><span class="en">Word</span></a>
+      </div>
+    </div>
+    <div class="item">
+      <span class="tag">التقرير · 6 أقسام</span>
+      <h3>قالب التقرير</h3>
+      <p>تقريباً ثلاث صفحات. مسار <span class="en">D</span> يكتب ورقة بحثية بداله.</p>
+      <div class="btns">
+        <a class="btn primary" href="../AI4101_Project_ReportTemplate.docx" data-site-only target="_blank" rel="noopener">القالب</a>
+      </div>
+    </div>
+    <div class="item">
+      <span class="tag">التسجيل · الخميس 10 ديسمبر</span>
+      <h3>سجّلوا فريقكم</h3>
+      <p>أسماء الأعضاء، والمسار، وفكرتكم في سطر، في النموذج اللي بيرسله لكم الدكتور.</p>
+      <div class="btns"><span class="plain">نموذج واحد لكل فريق.</span></div>
+    </div>
+    <div class="item submit">
+      <span class="tag">التسليم · السبت 19 ديسمبر</span>
+      <h3>سلّموا في <span class="en">Blackboard</span></h3>
+      <p>واحد من الفريق يسلّم عن الكل: ملف التقرير <span class="en">PDF</span>، وداخله رابط الفيديو ورابط شغلكم.</p>
+      <div class="btns"><span class="plain">بعدها على طول تبدأ الاختبارات النهائية.</span></div>
+    </div>
+  </div>
+
+  <section class="section-head" aria-labelledby="tracks-h">
+    <div class="eyebrow">اختاروا واحد</div>
+    <h2 id="tracks-h">أربعة مسارات</h2>
+    <p>خلّوها بسيطة: مشكلة وحدة، مستخدم واحد، وشي واحد يشتغل صح.</p>
+  </section>
+  <div class="connect">
+    <div class="conn main">
+      <h3><span class="en">A</span> · تطبيق مع <span class="en">Tafsir MCP</span> <small>المعمل 5</small></h3>
+      <ol>
+        <li>تطبيق جوال، أو صفحة ويب، أو بوت محادثة، أو أي واجهة</li>
+        <li>يستدعي أداة وحدة على الأقل من <span class="en">Tafsir MCP</span> فعلاً</li>
+        <li>يعرض النص زي ما يرجع من الأداة بالضبط، ومعه اسم المصدر</li>
+        <li>يشرح ويعلّم، وما يعطي فتاوى ولا أحكام</li>
+      </ol>
+      <p class="note">الخادم مشترك بين الكل: جرّبوا بطلبات قليلة، ولا تخلّونه يشتغل في لوب ما يوقف.</p>
+    </div>
+    <div class="conn main">
+      <h3><span class="en">B</span> · أتمتة <small>المعمل 4 · <span class="en">Make</span> أو <span class="en">n8n</span> أو <span class="en">Zapier</span></small></h3>
+      <ol>
+        <li>مشكلة حقيقية لمستخدم حقيقي</li>
+        <li>ثلاث خطوات (<span class="en">modules</span>) على الأقل</li>
+        <li>خطوة وحدة على الأقل تاخذ قرار: <span class="en">filter</span> أو <span class="en">router</span> أو خطوة ذكاء اصطناعي</li>
+        <li>في التقرير جاوبوا: هل الأتمتة حقتكم وكيل (<span class="en">agent</span>)؟ سبب مع وسبب ضد</li>
+      </ol>
+      <p class="note">لا <span class="en">token</span> ولا <span class="en">key</span> ولا رابط <span class="en">webhook</span> في التقرير أو الفيديو.</p>
+    </div>
+    <div class="conn">
+      <h3><span class="en">C</span> · مشروع مقرر <span class="en">Selected Topics</span> <small>بموافقة مدرّسه</small></h3>
+      <ol>
+        <li>سلّموا نفس المشروع اللي تشتغلون عليه في مقرر <span class="en">Selected Topics</span></li>
+        <li>اكتبوا في التقرير إنه مسلّم في المقررين</li>
+        <li>أضيفوا قسم <b><span class="en">Link to AI4101</span></b>: إيش أفكار هذا المقرر اللي تطلع في مشروعكم، ووين</li>
+      </ol>
+    </div>
+    <div class="conn">
+      <h3><span class="en">D</span> · ورقة بحثية قصيرة <small>فردي · بالاتفاق مع الدكتور</small></h3>
+      <ol>
+        <li>من 4 إلى 6 صفحات: سؤال، ودراسات سابقة، وتجربة، ونتائج</li>
+        <li>5 مصادر حقيقية على الأقل، كل وحدة موثّقة ومتأكد منها</li>
+        <li>تجربة صغيرة وعادلة، مثلاً تكملة للمعمل 3</li>
+      </ol>
+    </div>
+  </div>
+
+  <section class="ribbon" aria-labelledby="plan-h">
+    <div class="section-head">
+      <div class="eyebrow">المشروع</div>
+      <h2 id="plan-h">ست خطوات لين السبت</h2>
+      <p>علّموا الخطوة لما يخلّصها فريقكم، والعلامات تنحفظ في هذا المتصفح بس.</p>
+    </div>
+    <div class="progress"><span><b id="done-count">0</b> من <b id="total-count">6</b> خطوات خلصت</span><button class="linkbtn" id="reset" type="button">امسح العلامات</button></div>
+  </section>
+
+  <ol class="parts" id="parts" style="margin-top:-24px"></ol>
+
+  <section aria-labelledby="sub-h" class="check">
+    <div class="section-head" style="grid-column:1/-1">
+      <div class="eyebrow">قبل لا تسلّمون</div>
+      <h2 id="sub-h">كيف تنحسب الدرجة (من 20)</h2>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">أربعة معايير، لكل المسارات</h3>
+      <ul>
+        <li><b>المشكلة وقيمتها (4):</b> حقيقية وواضحة، ومعروف مين المستفيد، وكيف تفيد الناس.</li>
+        <li><b>استخدام الذكاء الاصطناعي (6):</b> تقنية أو أداة من المقرر، مستخدمة صح ومشروحة.</li>
+        <li><b>يشتغل (6):</b> الفيديو يوريه وهو يشتغل من البداية للنهاية.</li>
+        <li><b>التقرير (4):</b> كل الأقسام كاملة وصادقة، ومعها مين سوّى إيش.</li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:10px;align-content:start">
+      <h3>اسم ملف التقرير</h3>
+      <div class="filename"><code id="fname">AI4101_Project_&lt;TeamName&gt;.pdf</code><button class="btn" type="button" id="copy">انسخ</button><span class="copied" id="copied" hidden>انتسخ</span></div>
+      <p class="plain" style="margin:0">العضو اللي ما يبان دوره في جدول «مين سوّى إيش»، ممكن تختلف درجته عن باقي الفريق.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>عندكم سؤال عن فكرتكم؟ اسألوا الدكتور قبل الخميس 10 ديسمبر.</span>
+    <span>مورد تعليمي مفتوح لمقرر <span class="en">AI4101</span> · اختيار ومراجعة وتوجيه أكاديمي: د. أحمد الهندي · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><span class="en">CC BY 4.0</span></a></span>
+  </footer>
+</div>
+
+<script>
+const CONFIG = {
+  preview: false,  // true only for the claude.ai preview, where Word files cannot be served
+  guidePdf: "../AI4101_Project_Guide.pdf"
+};
+
+// One entry per step of the guide. Wording follows the guide; the guide stays the reference.
+const Q = (rows) => `<div class="tablewrap"><table class="problems"><tbody>${rows.map(([a,b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
+const PARTS = [
+  {n:"1", t:"سجّلوا فريقكم", m:"الخميس 10 ديسمبر", p:1, goal:"أربعة أعضاء بالكثير، ومسار واحد، وفكرتكم في سطر، في النموذج اللي بيرسله الدكتور.", out:[]},
+  {n:"2", t:"ابنوه", m:"", p:1, goal:"صغير وحقيقي: مشكلة وحدة، مستخدم واحد، وشي واحد يشتغل. وراجعوا شروط مساركم.", out:[]},
+  {n:"3", t:"جرّبوه", m:"", p:2, goal:"سوّوا ثلاث تجارب بمدخلات واقعية: إيش دخل، وإيش كنتوا متوقعين، وإيش صار.", out:[["report","التقرير، القسم 4"]]},
+  {n:"4", t:"صوّروا الفيديو", m:"3 دقايق بالكثير", p:2, goal:"تسجيل شاشة من البداية للنهاية. ارفعوه على YouTube كـ Unlisted، وغطّوا أي token أو key أو رابط webhook.", out:[["shot","رابط الفيديو"]]},
+  {n:"5", t:"اكتبوا التقرير", m:"", p:2, goal:"استخدموا القالب. عبّوا جدول مين سوّى إيش، وإيش أدوات الذكاء الاصطناعي اللي استخدمتوها وفي إيش. مسار D يكتب الورقة بداله.", out:[["report","التقرير كامل"]]},
+  {n:"6", t:"سلّموا في Blackboard", m:"السبت 19 ديسمبر", p:2, goal:"واحد من الفريق يسلّم ملف PDF عن الكل، وداخله رابط الفيديو ورابط شغلكم.", out:[]}
+];
+const KEY = "ai4101_project_steps";
+
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+function render() {
+  const list = $("parts"); list.innerHTML = "";
+  PARTS.forEach((x) => {
+    const li = document.createElement("li");
+    li.className = "part" + (done[x.n] ? " is-done" : "");
+    li.id = "part-" + x.n;
+    const chips = x.out.map(([k, v]) => `<span class="chip ${k}">${esc(v)}</span>`).join("");
+    const label = "الخطوة " + x.n + " · " + x.t;
+    li.innerHTML = `
+      <div class="num">${esc(x.n)}</div>
+      <div class="part-body">
+        <div class="part-top"><h3>${esc(label)}</h3>${x.m ? `<span class="mins">${esc(x.m)}</span>` : ""}</div>
+        <p class="goal">${esc(x.goal)}</p>
+        ${chips ? `<div class="outputs">${chips}</div>` : ""}
+        ${x.extra || ""}
+        <div class="row">
+          <label for="chk-${x.n}"><input type="checkbox" id="chk-${x.n}" ${done[x.n] ? "checked" : ""}> فريقنا خلّص هذي الخطوة</label>
+          <a href="${esc(CONFIG.guidePdf)}#page=${x.p}" target="_blank" rel="noopener">الدليل، صفحة ${x.p}</a>
+        </div>
+      </div>`;
+    list.appendChild(li);
+    li.querySelector("input").addEventListener("change", (e) => { done[x.n] = e.target.checked; save(); render(); });
+  });
+  $("done-count").textContent = PARTS.filter((x) => done[x.n]).length;
+  $("total-count").textContent = PARTS.length;
+}
+
+$("reset").addEventListener("click", () => { done = {}; save(); render(); });
+$("copy").addEventListener("click", () => {
+  const text = "AI4101_Project_<TeamName>.pdf";
+  const ok = () => { $("copied").hidden = false; setTimeout(() => { $("copied").hidden = true; }, 1600); };
+  try { navigator.clipboard.writeText(text).then(ok, () => selectName()); } catch (e) { selectName(); }
+});
+function selectName() { const r = document.createRange(); r.selectNodeContents($("fname")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+if (CONFIG.preview) document.querySelectorAll("[data-site-only]").forEach(a => {
+  const sp = document.createElement("span");
+  sp.className = "btn off"; sp.textContent = a.textContent; sp.title = "Available on the course site";
+  a.replaceWith(sp);
+});
+render();
+</script>
+</body>
+</html>
