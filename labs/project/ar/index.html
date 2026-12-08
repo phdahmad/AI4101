@@ -181,34 +181,73 @@ details.ideas[open]>summary::after{content:"−"}
 @media (max-width:640px){.idea-grid{grid-template-columns:1fr}}
 
 /* Now: where the project stands today */
-.now{display:grid;gap:14px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.now{display:grid;gap:14px;container-type:inline-size;container-name:now}
+.now-grid{display:grid;gap:14px;align-items:start}
+@container now (min-width:700px){.now-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.now-grid:has(> #now-card[hidden]){grid-template-columns:minmax(0,1fr)}
 .now-card{border:1px solid var(--rule);border-inline-start:4px solid var(--accent);background:var(--surface);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
-.now-card .stage{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.now-card .stage{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 .now-card .stage h2{font-size:1.6rem}
 .now-card .todo{margin:0;max-width:65ch}
-.count{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 12px;border-radius:8px;background:var(--accent-soft)}
+.count{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 12px;border-radius:8px;background:var(--accent-soft)}
 .count b{font-family:inherit;font-size:1.3rem;color:var(--accent);font-variant-numeric:tabular-nums}
 .count span{color:var(--ink-soft);font-size:.9rem}
 .next{margin:0;color:var(--mute);font-size:.92rem}
 .now-actions{display:flex;flex-wrap:wrap;gap:8px}
-ol.stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-ol.stages li{border-top:4px solid var(--rule);padding-top:8px;display:grid;gap:2px;font-size:.88rem;color:var(--mute)}
-ol.stages li b{color:var(--ink-soft);font-weight:600}
-ol.stages li.past{border-top-color:var(--seg-b)}
+.now-actions .btn{padding:9px 14px;font-size:.92rem}
+.timeline{container-type:inline-size;display:grid;gap:6px}
+ol.stages{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.stages li{border-inline-start:4px solid var(--rule);padding-block:2px;padding-inline-start:10px;display:grid;gap:0;font-size:.88rem;color:var(--mute)}
+ol.stages li b{color:var(--ink-soft);font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ol.stages li.past{border-inline-start-color:var(--seg-b)}
 ol.stages li.past b{color:var(--mute)}
-ol.stages li[aria-current]{border-top-color:var(--gold-line)}
+ol.stages li[aria-current]{border-inline-start-color:var(--gold-line)}
 ol.stages li[aria-current] b{color:var(--accent)}
+.here{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--gold);display:inline-flex;align-items:center;gap:6px}
+@container (min-width:560px){
+  ol.stages{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  ol.stages li{border-inline-start:0;border-top:4px solid var(--rule);padding:8px 0 0}
+  ol.stages li.past{border-top-color:var(--seg-b)}
+  ol.stages li[aria-current]{border-top-color:var(--gold-line)}
+}
+.live{position:relative;display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+.live::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--gold);opacity:0;animation:live-pulse 2s ease-out 0s 4}
+@keyframes live-pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.live::after{animation:none}}
+.nowchip{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:2px 9px}
+nav.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@container now (min-width:420px){nav.jump{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container now (min-width:820px){nav.jump{grid-template-columns:repeat(6,minmax(0,1fr))}}
+nav.jump a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:6px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--accent);font-weight:600;font-size:.86rem;text-decoration:none;line-height:1.25}
+nav.jump a:hover{border-color:var(--accent)}
+#tracks,#ideas,#downloads,#steps,#submission,#assessment{scroll-margin-top:16px}
 .handin{border:1px dashed var(--gold-line);border-radius:10px;padding:14px 16px;background:var(--gold-soft);display:grid;gap:6px}
 .handin h3{font-size:1.15rem}
 .handin ul{margin:0;padding-inline-start:20px;display:grid;gap:2px}
 .handin p{margin:0;font-size:.88rem;color:var(--ink-soft)}
 .part.now-step .num{color:var(--accent)}
-.nowchip{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:1px 8px}
-@media (max-width:640px){
-  ol.stages{grid-template-columns:minmax(0,1fr)}
-  ol.stages li{border-top:0;border-inline-start:4px solid var(--rule);padding:2px 0 2px 10px;padding-inline-start:10px}
-  ol.stages li.past{border-inline-start-color:var(--seg-b)}
-  ol.stages li[aria-current]{border-inline-start-color:var(--gold-line)}
+@media (min-width:561px) and (max-height:620px){
+  body{padding-block:16px 48px}
+  .wrap{gap:24px}
+  header{gap:8px;padding-bottom:14px}
+  header h1{font-size:2.4rem}
+  .subtitle{font-size:1.15rem}
+  .now-card{gap:8px;padding:14px 16px}
+}
+@media (max-width:560px){
+  body{padding-block:14px 48px}
+  .wrap{gap:22px}
+  header{gap:8px;padding-bottom:14px}
+  header h1{font-size:2rem}
+  .subtitle{font-size:1.12rem;line-height:1.4}
+  .facts{gap:2px 14px;margin:0}
+  .facts li{border:0;background:none;padding:0;border-radius:0;font-size:.86rem}
+  .now-card{padding:14px;gap:8px}
+  .now-card .stage h2{font-size:1.45rem}
+  .count{line-height:1.35;padding:8px 12px;gap:0 8px}
+  .count b{font-size:1.15rem}
+  .count span:last-child{flex-basis:100%;font-size:.84rem}
 }
 </style>
 </head>
@@ -220,19 +259,20 @@ ol.stages li[aria-current] b{color:var(--accent)}
     <h1>سوّوا شي يفيد بالذكاء الاصطناعي</h1>
     <p class="subtitle">اختاروا مسار واحد من الأربعة، ابنوه، وورّونا إنه يشتغل</p>
     <ul class="facts">
-      <li>الفريق <b>4</b> بالكثير</li>
-      <li>سجّلوا حتى <b>الخميس 10 ديسمبر 2026، الساعة 11:59 مساءً</b></li>
-      <li>التسليم في <b><span class="en">Blackboard</span></b> حتى <b>السبت 19 ديسمبر 2026، الساعة 11:59 مساءً</b></li>
+      <li>الفريق <b>4</b> بالكثير · المسار <span class="en">D</span> فردي</li>
       <li><b>فيديو</b> بدل العرض التقديمي</li>
     </ul>
   </header>
 
   <section class="now" id="now" aria-labelledby="now-h">
-    <div class="eyebrow" id="now-h">وين وصلنا الحين</div>
+    <h2 class="sr-only" id="now-h">وين وصلنا الحين</h2>
+    <div class="now-grid">
     <div class="now-card" id="now-card" hidden aria-live="polite"></div>
-    <ol class="stages" id="stages"><li data-stage="reg"><b>التسجيل</b><span>حتى الخميس 10 ديسمبر، 11:59 مساءً</span></li><li data-stage="build"><b>البناء والاختبار</b><span>11 – 18 ديسمبر</span></li><li data-stage="submit"><b>يوم التسليم</b><span>السبت 19 ديسمبر، حتى 11:59 مساءً</span></li><li data-stage="after"><b>التصحيح</b><span>بعد 19 ديسمبر</span></li></ol>
-    <p class="note">كل الأوقات بتوقيت السعودية.</p>
-    <div class="handin"><h3>إيش تسلّمون يوم 19 ديسمبر</h3><ul><li><b>التقرير</b> ملف <span class="en">PDF</span> واحد باسم <code class="en">AI4101_Project_&lt;TeamName&gt;.pdf</code> (مسار&nbsp;<span class="en">D</span>: الورقة البحثية).</li><li><b>رابط الفيديو</b> (3 دقايق بالكثير) داخل التقرير.</li><li><b>رابط شغلكم</b> (التطبيق أو الكود أو السيناريو) داخل التقرير.</li></ul><p>عضو واحد يسلّم في <span class="en">Blackboard</span> عن الفريق كله.</p></div>
+    <div class="timeline"><ol class="stages" id="stages"><li data-stage="reg"><b>التسجيل</b><span>حتى الخميس 10 ديسمبر، 11:59 مساءً</span></li><li data-stage="build"><b>البناء والاختبار</b><span>11 – 18 ديسمبر</span></li><li data-stage="submit"><b>يوم التسليم</b><span>السبت 19 ديسمبر، حتى 11:59 مساءً</span></li><li data-stage="after"><b>التصحيح</b><span>بعد 19 ديسمبر</span></li></ol>
+    <p class="note">كل الأوقات بتوقيت السعودية.</p></div>
+    </div>
+    <nav class="jump" aria-label="في هذي الصفحة"><a href="#tracks">المسارات</a><a href="#ideas">الأفكار</a><a href="#downloads">الملفات والقوالب</a><a href="#steps">خطوات التنفيذ</a><a href="#submission">متطلبات التسليم</a><a href="#assessment">معايير التقييم</a></nav>
+    <div class="handin" id="submission"><h3>إيش تسلّمون يوم 19 ديسمبر</h3><ul><li><b>التقرير</b> ملف <span class="en">PDF</span> واحد باسم <code class="en">AI4101_Project_&lt;TeamName&gt;.pdf</code> (مسار&nbsp;<span class="en">D</span>: الورقة البحثية).</li><li><b>رابط الفيديو</b> (3 دقايق بالكثير) داخل التقرير.</li><li><b>رابط شغلكم</b> (التطبيق أو الكود أو السيناريو) داخل التقرير.</li></ul><p>عضو واحد يسلّم في <span class="en">Blackboard</span> عن الفريق كله.</p></div>
   </section>
 
   <div class="msg">
@@ -240,7 +280,7 @@ ol.stages li[aria-current] b{color:var(--accent)}
     <p class="callout note"><b>فيه فرق بين شيئين.</b> إنكم تستخدمون <span class="en">Claude</span> أو <span class="en">ChatGPT</span> عشان <b>يكتب لكم الكود</b> مسموح، بس هذا مو الذكاء الاصطناعي حق مشروعكم. درجات استخدام الذكاء الاصطناعي على <b>مفهوم أو تقنية الذكاء الاصطناعي اللي تطبّقونها في الحل، أو تدرسونها في تجربة البحث</b>: وكيل يدرك ويتصرف، أو خوارزمية بحث أو تحسين، أو نموذج ذكاء اصطناعي يستدعيه الحل، أو نموذج دربتوه. والذكاء الاصطناعي مو بس النماذج اللغوية.</p>
   </div>
 
-  <section class="section-head" aria-labelledby="kit-h">
+  <section class="section-head" id="downloads" aria-labelledby="kit-h">
     <div class="eyebrow">ملفاتكم</div>
     <h2 id="kit-h">افتحوها أول</h2>
     <p>الدليل بالإنجليزي هو المرجع الرسمي. هذي الصفحة تسهّل عليكم المشوار، وإذا لقيتوا اختلاف بينها وبين الدليل، امشوا على الدليل.</p>
@@ -277,7 +317,7 @@ ol.stages li[aria-current] b{color:var(--accent)}
     </div>
   </div>
 
-  <section class="section-head" aria-labelledby="tracks-h">
+  <section class="section-head" id="tracks" aria-labelledby="tracks-h">
     <div class="eyebrow">استكشفوا، بعدين اختاروا واحد</div>
     <h2 id="tracks-h">أربعة مسارات</h2>
     <p>خلّوها بسيطة: مشكلة وحدة، مستخدم واحد، وشي واحد يشتغل صح.</p>
@@ -325,7 +365,7 @@ ol.stages li[aria-current] b{color:var(--accent)}
     </div>
   </div>
 
-  <details class="ideas">
+  <details class="ideas" id="ideas">
     <summary>أفكار وإلهام للمشاريع</summary>
     <div class="ideas-body">
       <p>أفكار تفتح لكم الباب، مو قائمة لازم تختارون منها. كل فكرة فيها المشكلة والمستفيد ومفهوم الذكاء الاصطناعي.</p>
@@ -344,7 +384,7 @@ ol.stages li[aria-current] b{color:var(--accent)}
     </div>
   </details>
 
-  <section class="ribbon" aria-labelledby="plan-h">
+  <section class="ribbon" id="steps" aria-labelledby="plan-h">
     <div class="section-head">
       <div class="eyebrow">المشروع</div>
       <h2 id="plan-h">سبع خطوات لين السبت</h2>
@@ -355,7 +395,7 @@ ol.stages li[aria-current] b{color:var(--accent)}
 
   <ol class="parts" id="parts" style="margin-top:-24px"></ol>
 
-  <section aria-labelledby="sub-h" class="check">
+  <section aria-labelledby="sub-h" class="check" id="assessment">
     <div class="section-head" style="grid-column:1/-1">
       <div class="eyebrow">قبل لا تسلّمون</div>
       <h2 id="sub-h">كيف تنحسب الدرجة (من 20)</h2>
@@ -460,20 +500,28 @@ function nowTime(){ const q=new URLSearchParams(location.search).get("now"); con
 function stageAt(t){ const M=Object.fromEntries(Object.entries(MILESTONES).map(([k,v])=>[k,Date.parse(v)]));
   return t<=M.regClose?["reg",M.regClose]:t<M.submitDay?["build",M.submitClose]:t<=M.submitClose?["submit",M.submitClose]:["after",null]; }
 let stepNow = new Set();
+let shownStage=null;
+const ACTIONS = { reg:[["primary",REGISTER_URL,"سجّلوا فريقكم",true]], build:[["primary","../AI4101_Project_ReportTemplate.docx","قالب التقرير",false]], submit:[["primary","#submission","إيش تسلّمون",false]], after:[] };
 function showNow(){
   const t=nowTime(), [st,target]=stageAt(t), [name,todo,lbl,when,next]=STAGE_TEXT[st];
   stepNow=new Set(STAGE_STEPS[st]);
+  if (st===shownStage) { const c=document.querySelector("#now-card .count b"); if(c&&target) c.textContent=fmtLeft(target-t); return; }
+  shownStage=st;
   const order=["reg","build","submit","after"], i=order.indexOf(st);
-  document.querySelectorAll("#stages li").forEach((li,k)=>{ li.classList.toggle("past",k<i); if(k===i) li.setAttribute("aria-current","step"); else li.removeAttribute("aria-current"); });
-  const btn = st==="reg" ? `<a class="btn primary" href="${REGISTER_URL}" target="_blank" rel="noopener">سجّلوا فريقكم</a>` : "";
+  document.querySelectorAll("#stages li").forEach((li,k)=>{ li.classList.toggle("past",k<i); const h=li.querySelector(".here"); if(h) h.remove();
+    if(k===i){ li.setAttribute("aria-current","step"); li.querySelector("b").insertAdjacentHTML("beforeend",`<span class="here"><span class="live" aria-hidden="true"></span>أنتم هنا</span>`); } else li.removeAttribute("aria-current"); });
+  const acts=ACTIONS[st].map(([k,h,l,ext])=>`<a class="btn ${k}" href="${esc(h)}"${ext?' target="_blank" rel="noopener"':''}>${esc(l)}</a>`).join("");
   const card=$("now-card");
-  card.innerHTML=`<div class="stage"><span class="nowchip">الحين</span><h2>${esc(name)}</h2></div>
+  card.innerHTML=`<div class="stage"><span class="nowchip"><span class="live" aria-hidden="true"></span>الحين</span><h2>${esc(name)}</h2></div>
     <p class="todo">${esc(todo)}</p>
     ${target?`<div class="count"><span>${esc(lbl)}</span><b>${esc(fmtLeft(target-t))}</b><span>(${esc(when)})</span></div>`:""}
-    ${next?`<p class="next">${esc(next)}</p>`:""}
-    <div class="now-actions">${btn}<a class="btn" href="${esc(CONFIG.guidePdf)}" target="_blank" rel="noopener">افتحوا الدليل</a></div>`;
+    <div class="now-actions">${acts}<a class="btn" href="${esc(CONFIG.guidePdf)}" target="_blank" rel="noopener">افتحوا الدليل</a></div>
+    ${next?`<p class="next">${esc(next)}</p>`:""}`;
   card.hidden=false;
 }
+function openIdeas(){ if(location.hash==="#ideas"){ const d=$("ideas"); if(d) d.open=true; } }
+document.querySelectorAll('nav.jump a[href="#ideas"]').forEach(a=>a.addEventListener("click",()=>{ const d=$("ideas"); if(d) d.open=true; }));
+window.addEventListener("hashchange",openIdeas); openIdeas();
 showNow(); setInterval(()=>{ const before=[...stepNow].join(); showNow(); if([...stepNow].join()!==before) render(); }, 30000);
 render();
 </script>
