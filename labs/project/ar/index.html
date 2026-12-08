@@ -179,6 +179,37 @@ details.ideas[open]>summary::after{content:"−"}
 .marks .grp ul{margin:0;padding-inline-start:1.1em;display:grid;gap:2px;font-size:.88rem;color:var(--ink-soft)}
 .updated{font-size:.8rem;color:var(--mute)}
 @media (max-width:640px){.idea-grid{grid-template-columns:1fr}}
+
+/* Now: where the project stands today */
+.now{display:grid;gap:14px}
+.now-card{border:1px solid var(--rule);border-inline-start:4px solid var(--accent);background:var(--surface);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
+.now-card .stage{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.now-card .stage h2{font-size:1.6rem}
+.now-card .todo{margin:0;max-width:65ch}
+.count{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 12px;border-radius:8px;background:var(--accent-soft)}
+.count b{font-family:inherit;font-size:1.3rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.count span{color:var(--ink-soft);font-size:.9rem}
+.next{margin:0;color:var(--mute);font-size:.92rem}
+.now-actions{display:flex;flex-wrap:wrap;gap:8px}
+ol.stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ol.stages li{border-top:4px solid var(--rule);padding-top:8px;display:grid;gap:2px;font-size:.88rem;color:var(--mute)}
+ol.stages li b{color:var(--ink-soft);font-weight:600}
+ol.stages li.past{border-top-color:var(--seg-b)}
+ol.stages li.past b{color:var(--mute)}
+ol.stages li[aria-current]{border-top-color:var(--gold-line)}
+ol.stages li[aria-current] b{color:var(--accent)}
+.handin{border:1px dashed var(--gold-line);border-radius:10px;padding:14px 16px;background:var(--gold-soft);display:grid;gap:6px}
+.handin h3{font-size:1.15rem}
+.handin ul{margin:0;padding-inline-start:20px;display:grid;gap:2px}
+.handin p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+.part.now-step .num{color:var(--accent)}
+.nowchip{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:1px 8px}
+@media (max-width:640px){
+  ol.stages{grid-template-columns:minmax(0,1fr)}
+  ol.stages li{border-top:0;border-inline-start:4px solid var(--rule);padding:2px 0 2px 10px;padding-inline-start:10px}
+  ol.stages li.past{border-inline-start-color:var(--seg-b)}
+  ol.stages li[aria-current]{border-inline-start-color:var(--gold-line)}
+}
 </style>
 </head>
 <body>
@@ -191,10 +222,18 @@ details.ideas[open]>summary::after{content:"−"}
     <ul class="facts">
       <li>الفريق <b>4</b> بالكثير</li>
       <li>سجّلوا حتى <b>الخميس 10 ديسمبر 2026، الساعة 11:59 مساءً</b></li>
-      <li>التسليم في <b><span class="en">Blackboard</span></b> يوم <b>السبت 19 ديسمبر 2026</b></li>
+      <li>التسليم في <b><span class="en">Blackboard</span></b> حتى <b>السبت 19 ديسمبر 2026، الساعة 11:59 مساءً</b></li>
       <li><b>فيديو</b> بدل العرض التقديمي</li>
     </ul>
   </header>
+
+  <section class="now" id="now" aria-labelledby="now-h">
+    <div class="eyebrow" id="now-h">وين وصلنا الحين</div>
+    <div class="now-card" id="now-card" hidden aria-live="polite"></div>
+    <ol class="stages" id="stages"><li data-stage="reg"><b>التسجيل</b><span>حتى الخميس 10 ديسمبر، 11:59 مساءً</span></li><li data-stage="build"><b>البناء والاختبار</b><span>11 – 18 ديسمبر</span></li><li data-stage="submit"><b>يوم التسليم</b><span>السبت 19 ديسمبر، حتى 11:59 مساءً</span></li><li data-stage="after"><b>التصحيح</b><span>بعد 19 ديسمبر</span></li></ol>
+    <p class="note">كل الأوقات بتوقيت السعودية.</p>
+    <div class="handin"><h3>إيش تسلّمون يوم 19 ديسمبر</h3><ul><li><b>التقرير</b> ملف <span class="en">PDF</span> واحد باسم <code class="en">AI4101_Project_&lt;TeamName&gt;.pdf</code> (مسار&nbsp;<span class="en">D</span>: الورقة البحثية).</li><li><b>رابط الفيديو</b> (3 دقايق بالكثير) داخل التقرير.</li><li><b>رابط شغلكم</b> (التطبيق أو الكود أو السيناريو) داخل التقرير.</li></ul><p>عضو واحد يسلّم في <span class="en">Blackboard</span> عن الفريق كله.</p></div>
+  </section>
 
   <div class="msg">
     <p class="callout"><b>مشروعكم ما يحتاج يكون كبير.</b> يحتاج يكون مفيد، ومفهوم، وتقدرون تثبتون إنه يشتغل. هذي مو مسابقة برمجة: نقيّم فهمكم للذكاء الاصطناعي اللي في شغلكم، وكيف طبقتوه على مشكلة حقيقية، وإنه فعلاً يشتغل.</p>
@@ -371,14 +410,14 @@ function render() {
   const list = $("parts"); list.innerHTML = "";
   PARTS.forEach((x) => {
     const li = document.createElement("li");
-    li.className = "part" + (done[x.n] ? " is-done" : "");
+    li.className = "part" + (done[x.n] ? " is-done" : "") + (stepNow.has(x.n) ? " now-step" : "");
     li.id = "part-" + x.n;
     const chips = x.out.map(([k, v]) => `<span class="chip ${k}">${esc(v)}</span>`).join("");
     const label = "الخطوة " + x.n + " · " + x.t;
     li.innerHTML = `
       <div class="num">${esc(x.n)}</div>
       <div class="part-body">
-        <div class="part-top"><h3>${esc(label)}</h3>${x.m ? `<span class="mins">${esc(x.m)}</span>` : ""}</div>
+        <div class="part-top"><h3>${esc(label)}</h3>${stepNow.has(x.n) ? `<span class="nowchip">الحين</span>` : ""}${x.m ? `<span class="mins">${esc(x.m)}</span>` : ""}</div>
         <p class="goal">${esc(x.goal)}</p>
         ${chips ? `<div class="outputs">${chips}</div>` : ""}
         ${x.extra || ""}
@@ -407,6 +446,35 @@ if (CONFIG.preview) document.querySelectorAll("[data-site-only]").forEach(a => {
   sp.className = "btn off"; sp.textContent = a.textContent; sp.title = "Available on the course site";
   a.replaceWith(sp);
 });
+
+// Where the project stands today. Dates are fixed instants in Saudi time (UTC+3); edit them here only.
+const MILESTONES = { regClose:"2026-12-10T23:59:00+03:00", buildStart:"2026-12-11T00:00:00+03:00", submitDay:"2026-12-19T00:00:00+03:00", submitClose:"2026-12-19T23:59:00+03:00" };
+const STAGE_STEPS = { reg:["1","2"], build:["3","4","5","6"], submit:["7"], after:[] };
+const STAGE_TEXT = {"reg": ["التسجيل", "كوّنوا فريقكم (4 بالكثير) وسجّلوا: الأعضاء والمسار وفكرتكم في سطر. نموذج واحد لكل فريق.", "يقفل التسجيل بعد", "الخميس 10 ديسمبر، 11:59 مساءً", "بعدها: البناء والاختبار، 11 – 18 ديسمبر."], "build": ["البناء والاختبار", "ابنوا مشروعكم، وجرّبوا الحالات الثلاث، وصوّروا الفيديو، واكتبوا التقرير.", "يقفل التسليم بعد", "السبت 19 ديسمبر، 11:59 مساءً", "بعدها: يوم التسليم، السبت 19 ديسمبر."], "submit": ["يوم التسليم", "عضو واحد يسلّم ملف التقرير في Blackboard عن الفريق كله، وفيه رابط الفيديو ورابط شغلكم.", "يقفل التسليم بعد", "اليوم، 11:59 مساءً", "بعدها: التصحيح."], "after": ["التصحيح", "ما عليكم شي الحين. وممكن الدكتور يطلب من أحد الأعضاء نقاش قصير لو احتاج.", "", "", ""]};
+const REGISTER_URL = "https://uqu.edu.sa/S/DjsJOx";
+function fmtLeft(ms){const m=Math.max(0,Math.floor(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
+  const w=(n,one,two,few,many)=>n===1?one:n===2?two:(n>=3&&n<=10)?n+" "+few:n+" "+many;
+  const D=w(d,"يوم","يومين","أيام","يوماً"),H=w(h,"ساعة","ساعتين","ساعات","ساعة"),M=w(mi,"دقيقة","دقيقتين","دقائق","دقيقة");
+  return d>0?(h>0?D+" و"+H:D):h>0?(mi>0?H+" و"+M:H):(mi>0?M:"أقل من دقيقة");}
+function nowTime(){ const q=new URLSearchParams(location.search).get("now"); const t=q?Date.parse(q):NaN; return isNaN(t)?Date.now():t; }
+function stageAt(t){ const M=Object.fromEntries(Object.entries(MILESTONES).map(([k,v])=>[k,Date.parse(v)]));
+  return t<=M.regClose?["reg",M.regClose]:t<M.submitDay?["build",M.submitClose]:t<=M.submitClose?["submit",M.submitClose]:["after",null]; }
+let stepNow = new Set();
+function showNow(){
+  const t=nowTime(), [st,target]=stageAt(t), [name,todo,lbl,when,next]=STAGE_TEXT[st];
+  stepNow=new Set(STAGE_STEPS[st]);
+  const order=["reg","build","submit","after"], i=order.indexOf(st);
+  document.querySelectorAll("#stages li").forEach((li,k)=>{ li.classList.toggle("past",k<i); if(k===i) li.setAttribute("aria-current","step"); else li.removeAttribute("aria-current"); });
+  const btn = st==="reg" ? `<a class="btn primary" href="${REGISTER_URL}" target="_blank" rel="noopener">سجّلوا فريقكم</a>` : "";
+  const card=$("now-card");
+  card.innerHTML=`<div class="stage"><span class="nowchip">الحين</span><h2>${esc(name)}</h2></div>
+    <p class="todo">${esc(todo)}</p>
+    ${target?`<div class="count"><span>${esc(lbl)}</span><b>${esc(fmtLeft(target-t))}</b><span>(${esc(when)})</span></div>`:""}
+    ${next?`<p class="next">${esc(next)}</p>`:""}
+    <div class="now-actions">${btn}<a class="btn" href="${esc(CONFIG.guidePdf)}" target="_blank" rel="noopener">افتحوا الدليل</a></div>`;
+  card.hidden=false;
+}
+showNow(); setInterval(()=>{ const before=[...stepNow].join(); showNow(); if([...stepNow].join()!==before) render(); }, 30000);
 render();
 </script>
 </body>

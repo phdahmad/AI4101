@@ -171,6 +171,37 @@ details.ideas[open]>summary::after{content:"−"}
 .marks .grp ul{margin:0;padding-inline-start:1.1em;display:grid;gap:2px;font-size:.88rem;color:var(--ink-soft)}
 .updated{font-size:.8rem;color:var(--mute)}
 @media (max-width:640px){.idea-grid{grid-template-columns:1fr}}
+
+/* Now: where the project stands today */
+.now{display:grid;gap:14px}
+.now-card{border:1px solid var(--rule);border-inline-start:4px solid var(--accent);background:var(--surface);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
+.now-card .stage{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.now-card .stage h2{font-size:1.6rem}
+.now-card .todo{margin:0;max-width:65ch}
+.count{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 12px;border-radius:8px;background:var(--accent-soft)}
+.count b{font-family:var(--mono);font-size:1.25rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.count span{color:var(--ink-soft);font-size:.9rem}
+.next{margin:0;color:var(--mute);font-size:.92rem}
+.now-actions{display:flex;flex-wrap:wrap;gap:8px}
+ol.stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ol.stages li{border-top:4px solid var(--rule);padding-top:8px;display:grid;gap:2px;font-size:.88rem;color:var(--mute)}
+ol.stages li b{color:var(--ink-soft);font-weight:600}
+ol.stages li.past{border-top-color:var(--seg-b)}
+ol.stages li.past b{color:var(--mute)}
+ol.stages li[aria-current]{border-top-color:var(--gold-line)}
+ol.stages li[aria-current] b{color:var(--accent)}
+.handin{border:1px dashed var(--gold-line);border-radius:10px;padding:14px 16px;background:var(--gold-soft);display:grid;gap:6px}
+.handin h3{font-size:1.15rem}
+.handin ul{margin:0;padding-inline-start:20px;display:grid;gap:2px}
+.handin p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+.part.now-step .num{color:var(--accent)}
+.nowchip{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:1px 8px}
+@media (max-width:640px){
+  ol.stages{grid-template-columns:minmax(0,1fr)}
+  ol.stages li{border-top:0;border-inline-start:4px solid var(--rule);padding:2px 0 2px 10px;padding-inline-start:10px}
+  ol.stages li.past{border-inline-start-color:var(--seg-b)}
+  ol.stages li[aria-current]{border-inline-start-color:var(--gold-line)}
+}
 </style>
 
 <div class="wrap">
@@ -182,10 +213,18 @@ details.ideas[open]>summary::after{content:"−"}
     <ul class="facts">
       <li>Teams of up to <b>4</b></li>
       <li>Register by <b>Thursday 10 December 2026, 23:59</b></li>
-      <li>Submit on <b>Blackboard</b> by <b>Saturday 19 December 2026</b></li>
+      <li>Submit on <b>Blackboard</b> by <b>Saturday 19 December 2026, 23:59</b></li>
       <li><b>Demo video</b> instead of a presentation</li>
     </ul>
   </header>
+
+  <section class="now" id="now" aria-labelledby="now-h">
+    <div class="eyebrow" id="now-h">Where we are now</div>
+    <div class="now-card" id="now-card" hidden aria-live="polite"></div>
+    <ol class="stages" id="stages"><li data-stage="reg"><b>Registration</b><span>until Thu 10 Dec, 23:59</span></li><li data-stage="build"><b>Build and test</b><span>11 – 18 Dec</span></li><li data-stage="submit"><b>Submission day</b><span>Sat 19 Dec, until 23:59</span></li><li data-stage="after"><b>Marking</b><span>after 19 Dec</span></li></ol>
+    <p class="note">All times are Saudi time.</p>
+    <div class="handin"><h3>What you hand in on 19 December</h3><ul><li><b>The report</b> as one PDF, named <code>AI4101_Project_&lt;TeamName&gt;.pdf</code> (Track D: the paper).</li><li><b>The demo video link</b> (3 minutes at most), inside the report.</li><li><b>The link to your work</b> (app, code or exported scenario), inside the report.</li></ul><p>One member submits on Blackboard for the whole team.</p></div>
+  </section>
 
   <div class="msg">
     <p class="callout"><b>Your project does not need to be big.</b> It needs to be meaningful, understandable, and demonstrably working. This is not a programming contest: we mark how well you understand the AI in your work, apply it to a real problem, and show that it works.</p>
@@ -362,14 +401,14 @@ function render() {
   const list = $("parts"); list.innerHTML = "";
   PARTS.forEach((x) => {
     const li = document.createElement("li");
-    li.className = "part" + (done[x.n] ? " is-done" : "");
+    li.className = "part" + (done[x.n] ? " is-done" : "") + (stepNow.has(x.n) ? " now-step" : "");
     li.id = "part-" + x.n;
     const chips = x.out.map(([k, v]) => `<span class="chip ${k}">${esc(v)}</span>`).join("");
     const label = "Step " + x.n + " · " + x.t;
     li.innerHTML = `
       <div class="num">${esc(x.n)}</div>
       <div class="part-body">
-        <div class="part-top"><h3>${esc(label)}</h3>${x.m ? `<span class="mins">${esc(x.m)}</span>` : ""}</div>
+        <div class="part-top"><h3>${esc(label)}</h3>${stepNow.has(x.n) ? `<span class="nowchip">Now</span>` : ""}${x.m ? `<span class="mins">${esc(x.m)}</span>` : ""}</div>
         <p class="goal">${esc(x.goal)}</p>
         ${chips ? `<div class="outputs">${chips}</div>` : ""}
         ${x.extra || ""}
@@ -398,5 +437,33 @@ if (CONFIG.preview) document.querySelectorAll("[data-site-only]").forEach(a => {
   sp.className = "btn off"; sp.textContent = a.textContent; sp.title = "Available on the course site";
   a.replaceWith(sp);
 });
+
+// Where the project stands today. Dates are fixed instants in Saudi time (UTC+3); edit them here only.
+const MILESTONES = { regClose:"2026-12-10T23:59:00+03:00", buildStart:"2026-12-11T00:00:00+03:00", submitDay:"2026-12-19T00:00:00+03:00", submitClose:"2026-12-19T23:59:00+03:00" };
+const STAGE_STEPS = { reg:["1","2"], build:["3","4","5","6"], submit:["7"], after:[] };
+const STAGE_TEXT = {"reg": ["Registration", "Form your team (up to 4) and register: members, track and your idea in one line. One form per team.", "Registration closes in", "Thursday 10 December, 23:59", "Next: build and test, 11 – 18 December."], "build": ["Build and test", "Build your project, run the three tests, record the demo video and write the report.", "Submission closes in", "Saturday 19 December, 23:59", "Next: submission day, Saturday 19 December."], "submit": ["Submission day", "One member submits the report PDF on Blackboard for the whole team, with the video link and the link to your work inside.", "Submission closes in", "today, 23:59", "Next: marking."], "after": ["Marking", "Nothing to do now. Your instructor may invite a member for a short talk if needed.", "", "", ""]};
+const REGISTER_URL = "https://uqu.edu.sa/S/DjsJOx";
+function fmtLeft(ms){const m=Math.max(0,Math.floor(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
+  const u=(n,w)=>n+" "+w+(n===1?"":"s");
+  return d>0?u(d,"day")+" "+u(h,"hour"):h>0?u(h,"hour")+" "+u(mi,"minute"):mi>0?u(mi,"minute"):"less than a minute";}
+function nowTime(){ const q=new URLSearchParams(location.search).get("now"); const t=q?Date.parse(q):NaN; return isNaN(t)?Date.now():t; }
+function stageAt(t){ const M=Object.fromEntries(Object.entries(MILESTONES).map(([k,v])=>[k,Date.parse(v)]));
+  return t<=M.regClose?["reg",M.regClose]:t<M.submitDay?["build",M.submitClose]:t<=M.submitClose?["submit",M.submitClose]:["after",null]; }
+let stepNow = new Set();
+function showNow(){
+  const t=nowTime(), [st,target]=stageAt(t), [name,todo,lbl,when,next]=STAGE_TEXT[st];
+  stepNow=new Set(STAGE_STEPS[st]);
+  const order=["reg","build","submit","after"], i=order.indexOf(st);
+  document.querySelectorAll("#stages li").forEach((li,k)=>{ li.classList.toggle("past",k<i); if(k===i) li.setAttribute("aria-current","step"); else li.removeAttribute("aria-current"); });
+  const btn = st==="reg" ? `<a class="btn primary" href="${REGISTER_URL}" target="_blank" rel="noopener">Register</a>` : "";
+  const card=$("now-card");
+  card.innerHTML=`<div class="stage"><span class="nowchip">Now</span><h2>${esc(name)}</h2></div>
+    <p class="todo">${esc(todo)}</p>
+    ${target?`<div class="count"><span>${esc(lbl)}</span><b>${esc(fmtLeft(target-t))}</b><span>(${esc(when)})</span></div>`:""}
+    ${next?`<p class="next">${esc(next)}</p>`:""}
+    <div class="now-actions">${btn}<a class="btn" href="${esc(CONFIG.guidePdf)}" target="_blank" rel="noopener">Open the guide</a></div>`;
+  card.hidden=false;
+}
+showNow(); setInterval(()=>{ const before=[...stepNow].join(); showNow(); if([...stepNow].join()!==before) render(); }, 30000);
 render();
 </script>
