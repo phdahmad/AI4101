@@ -198,8 +198,8 @@ code{unicode-bidi:isolate;direction:ltr}
     <div class="item">
       <span class="tag">التسجيل · الخميس 10 ديسمبر</span>
       <h3>سجّلوا فريقكم</h3>
-      <p>أسماء الأعضاء، والمسار، وفكرتكم في سطر، في النموذج اللي بيرسله لكم الدكتور.</p>
-      <div class="btns"><span class="plain">نموذج واحد لكل فريق.</span></div>
+      <p>أسماء الأعضاء، والمسار، وفكرتكم في سطر. نموذج واحد لكل فريق.</p>
+      <div class="btns"><a class="btn primary" href="https://uqu.edu.sa/S/DjsJOx" target="_blank" rel="noopener">سجّل فريقك</a></div>
     </div>
     <div class="item submit">
       <span class="tag">التسليم · السبت 19 ديسمبر</span>
@@ -300,7 +300,7 @@ const CONFIG = {
 // One entry per step of the guide. Wording follows the guide; the guide stays the reference.
 const Q = (rows) => `<div class="tablewrap"><table class="problems"><tbody>${rows.map(([a,b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
 const PARTS = [
-  {n:"1", t:"سجّلوا فريقكم", m:"الخميس 10 ديسمبر", p:1, goal:"أربعة أعضاء بالكثير، ومسار واحد، وفكرتكم في سطر، في النموذج اللي بيرسله الدكتور.", out:[]},
+  {n:"1", t:"سجّلوا فريقكم", m:"الخميس 10 ديسمبر", p:1, goal:"أربعة أعضاء بالكثير، ومسار واحد، وفكرتكم في سطر، في نموذج الجامعة (زر «سجّل فريقك» فوق في ملفاتكم).", out:[]},
   {n:"2", t:"ابنوه", m:"", p:1, goal:"صغير وحقيقي: مشكلة وحدة، مستخدم واحد، وشي واحد يشتغل. وراجعوا شروط مساركم.", out:[]},
   {n:"3", t:"جرّبوه", m:"", p:2, goal:"سوّوا ثلاث تجارب بمدخلات واقعية: إيش دخل، وإيش كنتوا متوقعين، وإيش صار.", out:[["report","التقرير، القسم 4"]]},
   {n:"4", t:"صوّروا الفيديو", m:"3 دقايق بالكثير", p:2, goal:"تسجيل شاشة من البداية للنهاية. ارفعوه على YouTube كـ Unlisted، وغطّوا أي token أو key أو رابط webhook.", out:[["shot","رابط الفيديو"]]},

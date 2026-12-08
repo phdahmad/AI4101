@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI4101 Group Project</title>
 <meta name="description" content="AI4101 group project: four tracks (Tafsir MCP app, automation, Selected Topics project, research paper), due Saturday 19 December 2026 on Blackboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -187,8 +189,8 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
     <div class="item">
       <span class="tag">REGISTER · THU 10 DEC</span>
       <h3>Register your team</h3>
-      <p>Members, track and your idea in one line, in the form your instructor shares.</p>
-      <div class="btns"><span class="plain">One form per team.</span></div>
+      <p>Members, track and your idea in one line. One form per team.</p>
+      <div class="btns"><a class="btn primary" href="https://uqu.edu.sa/S/DjsJOx" target="_blank" rel="noopener">Register</a></div>
     </div>
     <div class="item submit">
       <span class="tag">SUBMIT · SAT 19 DEC</span>
@@ -289,7 +291,7 @@ const CONFIG = {
 // One entry per step of the guide. Wording follows the guide; the guide stays the reference.
 const Q = (rows) => `<div class="tablewrap"><table class="problems"><tbody>${rows.map(([a,b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
 const PARTS = [
-  {n:"1", t:"Register your team", m:"Thu 10 Dec", p:1, goal:"Up to four members, one track, and your idea in one line, in the form your instructor shares.", out:[]},
+  {n:"1", t:"Register your team", m:"Thu 10 Dec", p:1, goal:"Up to four members, one track, and your idea in one line, in the UQU registration form (button in Your files).", out:[]},
   {n:"2", t:"Build it", m:"", p:1, goal:"Small and real: one problem, one user, one thing that works. Check the rules of your track.", out:[]},
   {n:"3", t:"Test it", m:"", p:2, goal:"Run three tests on realistic inputs: what went in, what you expected, what happened.", out:[["report","Report §4"]]},
   {n:"4", t:"Record the demo video", m:"3 min max", p:2, goal:"A screen recording from start to end. Upload to YouTube as Unlisted. Blur every token, key or webhook address.", out:[["shot","Video link"]]},
