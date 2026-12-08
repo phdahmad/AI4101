@@ -134,7 +134,7 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
 .problems th,.problems td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 .problems th{font-weight:600;color:var(--ink);background:var(--accent-soft)}
 .tablewrap{overflow-x:auto}
-.callout{background:var(--gold-soft);border-left:3px solid var(--gold-line);border-radius:6px;padding:10px 14px;font-size:.9rem;color:var(--ink-soft);max-width:70ch}
+.callout{background:var(--gold-soft);border-inline-start:3px solid var(--gold-line);border-radius:6px;padding:10px 14px;font-size:.9rem;color:var(--ink-soft);max-width:70ch}
 #mcpurl{font-size:.8rem;white-space:normal;word-break:normal;overflow-wrap:normal;display:block;max-width:100%}
 .item .filename{min-width:0;max-width:100%;overflow:hidden}
 .connect{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-24px}
@@ -147,6 +147,30 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
 .conn ol{margin:0;padding-inline-start:1.3em;display:grid;gap:4px;font-size:.9rem;color:var(--ink-soft)}
 .conn .note{margin:0;font-size:.84rem;color:var(--mute)}
 @media (max-width:720px){.connect{grid-template-columns:1fr}}
+
+.msg{display:grid;gap:12px}
+.msg .callout{max-width:none}
+.callout.note{background:var(--accent-soft);border-inline-start-color:var(--accent)}
+.callout b{color:var(--ink)}
+.conn.wide{grid-column:1/-1;border-style:dashed}
+details.ideas{border:1px solid var(--rule);border-radius:10px;background:var(--surface);margin-top:-24px}
+details.ideas>summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:600;color:var(--accent);display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px}
+details.ideas>summary::-webkit-details-marker{display:none}
+details.ideas>summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--gold)}
+details.ideas[open]>summary::after{content:"−"}
+.ideas-body{padding:0 16px 16px;display:grid;gap:12px}
+.ideas-body>p{margin:0;color:var(--mute);font-size:.9rem}
+.idea-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.idea{border:1px solid var(--rule);border-radius:8px;padding:12px;display:grid;gap:4px;align-content:start;background:var(--paper)}
+.idea .trk{font-size:.75rem;font-weight:600;color:var(--gold)}
+.idea h4{margin:0;font-size:1rem;color:var(--ink)}
+.idea p{margin:0;font-size:.86rem;color:var(--ink-soft)}
+.marks{display:grid;gap:10px}
+.marks .grp{border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:10px 12px}
+.marks .grp h4{margin:0 0 4px;font-size:.98rem;color:var(--accent);display:flex;justify-content:space-between;gap:8px}
+.marks .grp ul{margin:0;padding-inline-start:1.1em;display:grid;gap:2px;font-size:.88rem;color:var(--ink-soft)}
+.updated{font-size:.8rem;color:var(--mute)}
+@media (max-width:640px){.idea-grid{grid-template-columns:1fr}}
 </style>
 
 <div class="wrap">
@@ -162,6 +186,11 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
       <li><b>Demo video</b> instead of a presentation</li>
     </ul>
   </header>
+
+  <div class="msg">
+    <p class="callout"><b>Your project does not need to be big.</b> It needs to be meaningful, understandable, and demonstrably working. This is not a programming contest: we mark how well you understand the AI in your work, apply it to a real problem, and show that it works.</p>
+    <p class="callout note"><b>Two different things.</b> Using Claude or ChatGPT <b>to write your code</b> is allowed, but it is not the AI in your project. The <i>Use of AI</i> marks go to <b>the AI inside your solution</b>: an agent that perceives and acts, a search or optimization method, an AI model it calls, or a model you trained. AI is not only large language models.</p>
+  </div>
 
   <section class="section-head" aria-labelledby="kit-h">
     <div class="eyebrow">Your files</div>
@@ -201,7 +230,7 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
   </div>
 
   <section class="section-head" aria-labelledby="tracks-h">
-    <div class="eyebrow">Choose one</div>
+    <div class="eyebrow">Explore, then choose one</div>
     <h2 id="tracks-h">Four tracks</h2>
     <p>Keep it small: one problem, one user, one thing that works.</p>
   </section>
@@ -211,10 +240,10 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
       <ol>
         <li>A mobile app, web page, chat bot or other interface</li>
         <li>Calls at least one Tafsir MCP tool for real</li>
-        <li>Shows the text exactly as returned, with its source</li>
+        <li>Shows the text exactly as returned, with its source; an AI explanation is labelled as an explanation</li>
         <li>Teaches or explains; no rulings (fatwas)</li>
       </ol>
-      <p class="note">The server is shared: test with a few requests, never in an endless loop.</p>
+      <p class="note">Showing the data alone shows little AI. For the <i>Use of AI</i> marks, do something with it: understand the question and choose the tool, compare sources, find related verses. The server is shared: test with a few requests.</p>
     </div>
     <div class="conn main">
       <h3>B · Automation <small>LAB 4 · MAKE, N8N OR ZAPIER</small></h3>
@@ -224,33 +253,56 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
         <li>At least one step that makes a choice: a filter, a router or an AI module</li>
         <li>Report: is your automation an agent? One reason for, one against</li>
       </ol>
-      <p class="note">No tokens, keys or webhook addresses in the report or the video.</p>
+      <p class="note">A filter applies a condition–action rule; on its own it does not make an agent. If the automation perceives and acts on the current input, describe it as a simple reflex agent (Module 2). The marks go to choosing and explaining the design, not to the tool.</p>
     </div>
     <div class="conn">
       <h3>C · Selected Topics project <small>WITH ITS INSTRUCTOR’S APPROVAL</small></h3>
       <ol>
         <li>Submit the same project you build in the Selected Topics course</li>
         <li>State in the report that it is submitted in both courses</li>
-        <li>Add the section <b>Link to AI4101</b>: which course ideas appear, and where</li>
+        <li>The AI4101 part: in <b>Connection to AI4101</b>, analyse one AI part of the project (how it decides, or a small test or comparison)</li>
       </ol>
     </div>
     <div class="conn">
       <h3>D · Short research paper <small>INDIVIDUAL · BY AGREEMENT</small></h3>
       <ol>
-        <li>4 to 6 pages: question, related work, experiment, results</li>
+        <li>4 to 6 pages: question, related work, experiment, results; not journal level</li>
         <li>At least 5 real sources, each cited and checked</li>
         <li>A small, fair experiment, for example extending Lab 3</li>
       </ol>
     </div>
+    <div class="conn wide">
+      <h3>Have your own idea? <small>APPROVED AT REGISTRATION</small></h3>
+      <p class="note" style="color:var(--ink-soft)">In the form, choose the closest track and start your idea line with <b>“Own idea:”</b> Your instructor approves it and tells you which track’s rules apply. Good sources are ideas from the course: A* or BFS route finding (Module 3), local search or a genetic algorithm (Module 4), an image classifier like Lab 1.</p>
+    </div>
   </div>
+
+  <details class="ideas">
+    <summary>Project ideas &amp; inspiration</summary>
+    <div class="ideas-body">
+      <p>Ideas to spark your own, not a list to choose from. Each shows the problem, the user and the AI concept.</p>
+      <div class="idea-grid">
+        <div class="idea"><span class="trk">TRACK A</span><h4>Two tafsirs side by side</h4><p><b>Problem:</b> a Quran study circle wants to compare explanations. <b>User:</b> circle members. <b>AI:</b> the app fetches one verse from two sources and shows both with their names.</p></div>
+        <div class="idea"><span class="trk">TRACK A</span><h4>Ask in your own words</h4><p><b>Problem:</b> users do not know surah and verse numbers. <b>User:</b> a student. <b>AI:</b> an AI model reads the question, chooses the Tafsir MCP tool, and labels its own explanation.</p></div>
+        <div class="idea"><span class="trk">TRACK B</span><h4>Club question sorter</h4><p><b>Problem:</b> a student club gets the same questions every day. <b>User:</b> club leaders. <b>AI:</b> an AI module sorts each message (event, membership, other) and routes it.</p></div>
+        <div class="idea"><span class="trk">TRACK B</span><h4>Lost and found on campus</h4><p><b>Problem:</b> lost items are reported in many places. <b>User:</b> the building office. <b>AI:</b> condition–action rules by item and building, explained as a simple reflex agent with PEAS.</p></div>
+        <div class="idea"><span class="trk">TRACK C</span><h4>Explain one decision</h4><p>Pick one decision your project makes and describe it as an agent: what it perceives, its design, how it acts.</p></div>
+        <div class="idea"><span class="trk">TRACK C</span><h4>A small comparison</h4><p>Try two settings or two methods for one AI part of your project on the same three cases, and compare.</p></div>
+        <div class="idea"><span class="trk">TRACK D</span><h4>Local search or GA?</h4><p>Which is better on known TSP instances with the same evaluation budget? An extension of Lab 3.</p></div>
+        <div class="idea"><span class="trk">TRACK D</span><h4>How many images are enough?</h4><p>How does accuracy change with the number of images per class in Teachable Machine? An extension of Lab 1.</p></div>
+        <div class="idea"><span class="trk">OWN IDEA</span><h4>Shortest walk on campus</h4><p><b>Problem:</b> new students get lost between buildings. <b>AI:</b> A* or BFS on a small map of the campus (Module 3).</p></div>
+        <div class="idea"><span class="trk">OWN IDEA</span><h4>Room assignment</h4><p><b>Problem:</b> assigning study groups to rooms. <b>AI:</b> local search or a genetic algorithm with a clear objective (Module 4).</p></div>
+      </div>
+    </div>
+  </details>
 
   <section class="ribbon" aria-labelledby="plan-h">
     <div class="section-head">
       <div class="eyebrow">The project</div>
-      <h2 id="plan-h">Six steps to Saturday</h2>
+      <h2 id="plan-h">Seven steps to Saturday</h2>
       <p>Tick a step when your team has finished it; the ticks stay in this browser only.</p>
     </div>
-    <div class="progress"><span><b id="done-count">0</b> of <b id="total-count">6</b> steps done</span><button class="linkbtn" id="reset" type="button">Clear ticks</button></div>
+    <div class="progress"><span><b id="done-count">0</b> of <b id="total-count">7</b> steps done</span><button class="linkbtn" id="reset" type="button">Clear ticks</button></div>
   </section>
 
   <ol class="parts" id="parts" style="margin-top:-24px"></ol>
@@ -259,25 +311,24 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
     <div class="section-head" style="grid-column:1/-1">
       <div class="eyebrow">Before you submit</div>
       <h2 id="sub-h">How it is marked (20 marks)</h2>
+      <p>The same for every track. Marks never depend on the size of the project or on the tool.</p>
     </div>
-    <div>
-      <h3 style="margin-bottom:8px">Four criteria, every track</h3>
-      <ul>
-        <li><b>The problem and its value (4):</b> real, clear, a named user, and how it helps people.</li>
-        <li><b>Use of AI (6):</b> a technique or tool from the course, used correctly and explained.</li>
-        <li><b>It works (6):</b> the video shows it running from start to end.</li>
-        <li><b>The report (4):</b> every section complete and honest, with who did what.</li>
-      </ul>
+    <div class="marks">
+      <div class="grp"><h4><span>The problem and its value</span><span>4</span></h4><ul><li>Clear problem, named user (2)</li><li>Real value to that user (2)</li></ul></div>
+      <div class="grp"><h4><span>Use of AI</span><span>6</span></h4><ul><li>The AI concept fits the problem (2)</li><li>Applied correctly (2)</li><li>You understand and explain it (2)</li></ul></div>
+      <div class="grp"><h4><span>It works</span><span>6</span></h4><ul><li>Runs from start to end in the video; Track D: the experiment runs (3)</li><li>Tested and checked: normal, different and edge case; Track D: results support the conclusion (3)</li></ul></div>
+      <div class="grp"><h4><span>The report</span><span>4</span></h4><ul><li>Clear and complete (2)</li><li>Who did what, AI tools used, limits (2)</li></ul></div>
     </div>
     <div style="display:grid;gap:10px;align-content:start">
       <h3>Name the PDF</h3>
       <div class="filename"><code id="fname">AI4101_Project_&lt;TeamName&gt;.pdf</code><button class="btn" type="button" id="copy">Copy</button><span class="copied" id="copied" hidden>Copied</span></div>
-      <p class="plain" style="margin:0">A member whose part does not appear in the who-did-what table may receive a different mark.</p>
+      <p class="plain" style="margin:0">A member whose part does not appear in the who-did-what table may receive a different mark. Your instructor may ask any member for a short talk (about 5 minutes) to explain the work; it is not a presentation and not an extra mark.</p>
     </div>
   </section>
 
   <footer>
     <span>Questions about your idea? Ask your instructor before Thursday 10 December.</span>
+    <span class="updated">Last updated: 8 December 2026. The guide is the official reference.</span>
     <span>AI4101 Open Educational Resource · Curated, reviewed, and academically directed by Dr. Ahmad Alhindi · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
   </footer>
 </div>
@@ -291,14 +342,15 @@ const CONFIG = {
 // One entry per step of the guide. Wording follows the guide; the guide stays the reference.
 const Q = (rows) => `<div class="tablewrap"><table class="problems"><tbody>${rows.map(([a,b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
 const PARTS = [
-  {n:"1", t:"Register your team", m:"Thu 10 Dec", p:1, goal:"Up to four members, one track, and your idea in one line, in the UQU registration form (button in Your files).", out:[]},
-  {n:"2", t:"Build it", m:"", p:1, goal:"Small and real: one problem, one user, one thing that works. Check the rules of your track.", out:[]},
-  {n:"3", t:"Test it", m:"", p:2, goal:"Run three tests on realistic inputs: what went in, what you expected, what happened.", out:[["report","Report §4"]]},
-  {n:"4", t:"Record the demo video", m:"3 min max", p:2, goal:"A screen recording from start to end. Upload to YouTube as Unlisted. Blur every token, key or webhook address.", out:[["shot","Video link"]]},
-  {n:"5", t:"Write the report", m:"", p:2, goal:"Use the template. Fill in who did what, and which AI tools you used and for what. Track D writes the paper instead.", out:[["report","Report §1–6"]]},
-  {n:"6", t:"Submit on Blackboard", m:"Sat 19 Dec", p:2, goal:"One member submits the PDF for the whole team, with the video link and the link to your work inside.", out:[]}
+  {n:"1", t:"Choose your track", m:"", p:1, goal:"Read the four tracks and the ideas, then agree on one small problem, one user, and the AI inside your solution.", out:[]},
+  {n:"2", t:"Register your team", m:"Thu 10 Dec", p:1, goal:"Up to four members, one track, and your idea in one line, in the UQU registration form (button in Your files).", out:[]},
+  {n:"3", t:"Build it", m:"", p:1, goal:"Small and real: one problem, one user, one thing that works. Check the rules of your track.", out:[]},
+  {n:"4", t:"Test it", m:"", p:3, goal:"Three tests: a normal case, a different input, an edge case. What went in, what you expected, what happened, pass or fail.", out:[["report","Report §4"]]},
+  {n:"5", t:"Record the demo video", m:"3 min max", p:3, goal:"A screen recording from start to end. Upload to YouTube as Unlisted. Blur every token, key or webhook address.", out:[["shot","Video link"]]},
+  {n:"6", t:"Write the report", m:"", p:3, goal:"Use the template, including Connection to AI4101. Fill in who did what, and which AI tools you used and for what. Track D writes the paper instead.", out:[["report","Report §1–6"]]},
+  {n:"7", t:"Submit on Blackboard", m:"Sat 19 Dec", p:1, goal:"One member submits the PDF for the whole team, with the video link and the link to your work inside.", out:[]}
 ];
-const KEY = "ai4101_project_steps";
+const KEY = "ai4101_project_steps_v2";
 
 let done = {};
 try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }

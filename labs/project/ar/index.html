@@ -137,7 +137,7 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
 .problems th,.problems td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 .problems th{font-weight:600;color:var(--ink);background:var(--accent-soft)}
 .tablewrap{overflow-x:auto}
-.callout{background:var(--gold-soft);border-left:3px solid var(--gold-line);border-radius:6px;padding:10px 14px;font-size:.9rem;color:var(--ink-soft);max-width:70ch}
+.callout{background:var(--gold-soft);border-inline-start:3px solid var(--gold-line);border-radius:6px;padding:10px 14px;font-size:.9rem;color:var(--ink-soft);max-width:70ch}
 #mcpurl{font-size:.8rem;white-space:normal;word-break:normal;overflow-wrap:normal;display:block;max-width:100%}
 .item .filename{min-width:0;max-width:100%;overflow:hidden}
 .connect{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-24px}
@@ -155,6 +155,30 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:.84rem;color:
 .en{font-family:"Inter",system-ui,sans-serif;unicode-bidi:isolate;direction:ltr}
 code{unicode-bidi:isolate;direction:ltr}
 .filename code{direction:ltr}
+
+.msg{display:grid;gap:12px}
+.msg .callout{max-width:none}
+.callout.note{background:var(--accent-soft);border-inline-start-color:var(--accent)}
+.callout b{color:var(--ink)}
+.conn.wide{grid-column:1/-1;border-style:dashed}
+details.ideas{border:1px solid var(--rule);border-radius:10px;background:var(--surface);margin-top:-24px}
+details.ideas>summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:600;color:var(--accent);display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px}
+details.ideas>summary::-webkit-details-marker{display:none}
+details.ideas>summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--gold)}
+details.ideas[open]>summary::after{content:"−"}
+.ideas-body{padding:0 16px 16px;display:grid;gap:12px}
+.ideas-body>p{margin:0;color:var(--mute);font-size:.9rem}
+.idea-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.idea{border:1px solid var(--rule);border-radius:8px;padding:12px;display:grid;gap:4px;align-content:start;background:var(--paper)}
+.idea .trk{font-size:.75rem;font-weight:600;color:var(--gold)}
+.idea h4{margin:0;font-size:1rem;color:var(--ink)}
+.idea p{margin:0;font-size:.86rem;color:var(--ink-soft)}
+.marks{display:grid;gap:10px}
+.marks .grp{border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:10px 12px}
+.marks .grp h4{margin:0 0 4px;font-size:.98rem;color:var(--accent);display:flex;justify-content:space-between;gap:8px}
+.marks .grp ul{margin:0;padding-inline-start:1.1em;display:grid;gap:2px;font-size:.88rem;color:var(--ink-soft)}
+.updated{font-size:.8rem;color:var(--mute)}
+@media (max-width:640px){.idea-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -171,6 +195,11 @@ code{unicode-bidi:isolate;direction:ltr}
       <li><b>فيديو</b> بدل العرض التقديمي</li>
     </ul>
   </header>
+
+  <div class="msg">
+    <p class="callout"><b>مشروعكم ما يحتاج يكون كبير.</b> يحتاج يكون مفيد، ومفهوم، وتقدرون تثبتون إنه يشتغل. هذي مو مسابقة برمجة: نقيّم فهمكم للذكاء الاصطناعي اللي في شغلكم، وكيف طبقتوه على مشكلة حقيقية، وإنه فعلاً يشتغل.</p>
+    <p class="callout note"><b>فيه فرق بين شيئين.</b> إنكم تستخدمون <span class="en">Claude</span> أو <span class="en">ChatGPT</span> عشان <b>يكتب لكم الكود</b> مسموح، بس هذا مو الذكاء الاصطناعي حق مشروعكم. درجات استخدام الذكاء الاصطناعي على <b>الذكاء اللي داخل الحل نفسه</b>: وكيل يدرك ويتصرف، أو خوارزمية بحث أو تحسين، أو نموذج ذكاء اصطناعي يستدعيه الحل، أو نموذج دربتوه. والذكاء الاصطناعي مو بس النماذج اللغوية.</p>
+  </div>
 
   <section class="section-head" aria-labelledby="kit-h">
     <div class="eyebrow">ملفاتكم</div>
@@ -210,7 +239,7 @@ code{unicode-bidi:isolate;direction:ltr}
   </div>
 
   <section class="section-head" aria-labelledby="tracks-h">
-    <div class="eyebrow">اختاروا واحد</div>
+    <div class="eyebrow">استكشفوا، بعدين اختاروا واحد</div>
     <h2 id="tracks-h">أربعة مسارات</h2>
     <p>خلّوها بسيطة: مشكلة وحدة، مستخدم واحد، وشي واحد يشتغل صح.</p>
   </section>
@@ -220,10 +249,10 @@ code{unicode-bidi:isolate;direction:ltr}
       <ol>
         <li>تطبيق جوال، أو صفحة ويب، أو بوت محادثة، أو أي واجهة</li>
         <li>يستدعي أداة وحدة على الأقل من <span class="en">Tafsir MCP</span> فعلاً</li>
-        <li>يعرض النص زي ما يرجع من الأداة بالضبط، ومعه اسم المصدر</li>
+        <li>يعرض النص زي ما يرجع من الأداة بالضبط، ومعه اسم المصدر، وأي شرح يكتبه الذكاء الاصطناعي يتكتب عليه إنه شرح مو تفسير</li>
         <li>يشرح ويعلّم، وما يعطي فتاوى ولا أحكام</li>
       </ol>
-      <p class="note">الخادم مشترك بين الكل: جرّبوا بطلبات قليلة، ولا تخلّونه يشتغل في لوب ما يوقف.</p>
+      <p class="note">عرض البيانات بس ما يبيّن ذكاء كثير. عشان درجات استخدام الذكاء الاصطناعي، خلّوا التطبيق يسوي شي بالبيانات: يفهم سؤال المستخدم ويختار الأداة المناسبة، أو يقارن بين مصدرين، أو يلقى آيات مرتبطة. والخادم مشترك: جرّبوا بطلبات قليلة.</p>
     </div>
     <div class="conn main">
       <h3><span class="en">B</span> · أتمتة <small>المعمل 4 · <span class="en">Make</span> أو <span class="en">n8n</span> أو <span class="en">Zapier</span></small></h3>
@@ -233,33 +262,56 @@ code{unicode-bidi:isolate;direction:ltr}
         <li>خطوة وحدة على الأقل تاخذ قرار: <span class="en">filter</span> أو <span class="en">router</span> أو خطوة ذكاء اصطناعي</li>
         <li>في التقرير جاوبوا: هل الأتمتة حقتكم وكيل (<span class="en">agent</span>)؟ سبب مع وسبب ضد</li>
       </ol>
-      <p class="note">لا <span class="en">token</span> ولا <span class="en">key</span> ولا رابط <span class="en">webhook</span> في التقرير أو الفيديو.</p>
+      <p class="note">الـ <span class="en">filter</span> يطبّق قاعدة شرط وفعل (<span class="en">condition–action rule</span>)، وهو لحاله ما يخلي النظام وكيل. إذا كانت الأتمتة تدرك بيئتها وتتصرف حسب المدخل الحالي، تقدرون توصفونها كـ <span class="en">simple reflex agent</span> (الوحدة 2). الدرجة على اختيار التصميم وشرحه، مو على الأداة.</p>
     </div>
     <div class="conn">
       <h3><span class="en">C</span> · مشروع مقرر <span class="en">Selected Topics</span> <small>بموافقة مدرّسه</small></h3>
       <ol>
         <li>سلّموا نفس المشروع اللي تشتغلون عليه في مقرر <span class="en">Selected Topics</span></li>
         <li>اكتبوا في التقرير إنه مسلّم في المقررين</li>
-        <li>أضيفوا قسم <b><span class="en">Link to AI4101</span></b>: إيش أفكار هذا المقرر اللي تطلع في مشروعكم، ووين</li>
+        <li>جزء <span class="en">AI4101</span>: في قسم <b><span class="en">Connection to AI4101</span></b> حلّلوا جزء ذكاء اصطناعي واحد من المشروع (كيف ياخذ قراره، أو تجربة أو مقارنة صغيرة)</li>
       </ol>
     </div>
     <div class="conn">
       <h3><span class="en">D</span> · ورقة بحثية قصيرة <small>فردي · بالاتفاق مع الدكتور</small></h3>
       <ol>
-        <li>من 4 إلى 6 صفحات: سؤال، ودراسات سابقة، وتجربة، ونتائج</li>
+        <li>من 4 إلى 6 صفحات: سؤال، ودراسات سابقة، وتجربة، ونتائج، ومو مطلوب مستوى مجلة علمية</li>
         <li>5 مصادر حقيقية على الأقل، كل وحدة موثّقة ومتأكد منها</li>
         <li>تجربة صغيرة وعادلة، مثلاً تكملة للمعمل 3</li>
       </ol>
     </div>
+    <div class="conn wide">
+      <h3>عندك فكرة مشروع مختلفة؟ <small>بموافقة الدكتور عند التسجيل</small></h3>
+      <p class="note" style="color:var(--ink-soft)">في النموذج اختاروا أقرب مسار لفكرتكم، وابدأوا سطر الفكرة بـ <b>«فكرة خاصة:»</b> الدكتور يوافق عليها ويقول لكم أي مسار تمشون على شروطه. وأحسن الأفكار من اللي أخذناه في المقرر: إيجاد مسار بـ <span class="en">A*</span> أو <span class="en">BFS</span> (الوحدة 3)، أو <span class="en">local search</span> أو خوارزمية جينية (الوحدة 4)، أو مصنّف صور زي المعمل 1.</p>
+    </div>
   </div>
+
+  <details class="ideas">
+    <summary>أفكار وإلهام للمشاريع</summary>
+    <div class="ideas-body">
+      <p>أفكار تفتح لكم الباب، مو قائمة لازم تختارون منها. كل فكرة فيها المشكلة والمستفيد ومفهوم الذكاء الاصطناعي.</p>
+      <div class="idea-grid">
+        <div class="idea"><span class="trk">المسار <span class="en">A</span></span><h4>تفسيرين جنب بعض</h4><p><b>المشكلة:</b> حلقة تحفيظ تبغى تقارن بين التفاسير. <b>المستفيد:</b> طلاب الحلقة. <b>الذكاء:</b> التطبيق يجيب الآية من مصدرين ويعرضهم مع أسمائهم.</p></div>
+        <div class="idea"><span class="trk">المسار <span class="en">A</span></span><h4>اسأل بكلامك</h4><p><b>المشكلة:</b> المستخدم ما يعرف رقم السورة والآية. <b>المستفيد:</b> طالب. <b>الذكاء:</b> نموذج ذكاء اصطناعي يفهم السؤال ويختار أداة <span class="en">Tafsir MCP</span>، ويكتب على شرحه إنه شرح.</p></div>
+        <div class="idea"><span class="trk">المسار <span class="en">B</span></span><h4>فرز أسئلة النادي</h4><p><b>المشكلة:</b> نادي طلابي توصله نفس الأسئلة كل يوم. <b>المستفيد:</b> قادة النادي. <b>الذكاء:</b> خطوة ذكاء اصطناعي تصنّف الرسالة (فعالية، عضوية، غيرها) وتوجّهها.</p></div>
+        <div class="idea"><span class="trk">المسار <span class="en">B</span></span><h4>المفقودات في الجامعة</h4><p><b>المشكلة:</b> المفقودات تنبلغ في أماكن كثيرة. <b>المستفيد:</b> مكتب المبنى. <b>الذكاء:</b> قواعد شرط وفعل حسب الغرض والمبنى، مشروحة كـ <span class="en">simple reflex agent</span> مع <span class="en">PEAS</span>.</p></div>
+        <div class="idea"><span class="trk">المسار <span class="en">C</span></span><h4>اشرح قرار واحد</h4><p>اختاروا قرار واحد ياخذه مشروعكم، ووصفوه كوكيل: إيش يدرك، وإيش تصميمه، وكيف يتصرف.</p></div>
+        <div class="idea"><span class="trk">المسار <span class="en">C</span></span><h4>مقارنة صغيرة</h4><p>جرّبوا إعدادين أو طريقتين لجزء ذكاء اصطناعي واحد في مشروعكم على نفس الثلاث حالات، وقارنوا.</p></div>
+        <div class="idea"><span class="trk">المسار <span class="en">D</span></span><h4><span class="en">Local search</span> ولا <span class="en">GA</span>؟</h4><p>أيهم أفضل على مسائل <span class="en">TSP</span> معروفة بنفس عدد التقييمات؟ تكملة للمعمل 3.</p></div>
+        <div class="idea"><span class="trk">المسار <span class="en">D</span></span><h4>كم صورة تكفي؟</h4><p>كيف تتغير الدقة مع عدد الصور لكل فئة في <span class="en">Teachable Machine</span>؟ تكملة للمعمل 1.</p></div>
+        <div class="idea"><span class="trk">فكرة خاصة</span><h4>أقصر طريق في الجامعة</h4><p><b>المشكلة:</b> الطلاب الجدد يضيعون بين المباني. <b>الذكاء:</b> <span class="en">A*</span> أو <span class="en">BFS</span> على خريطة صغيرة للجامعة (الوحدة 3).</p></div>
+        <div class="idea"><span class="trk">فكرة خاصة</span><h4>توزيع القاعات</h4><p><b>المشكلة:</b> توزيع مجموعات المذاكرة على القاعات. <b>الذكاء:</b> <span class="en">local search</span> أو خوارزمية جينية بهدف واضح (الوحدة 4).</p></div>
+      </div>
+    </div>
+  </details>
 
   <section class="ribbon" aria-labelledby="plan-h">
     <div class="section-head">
       <div class="eyebrow">المشروع</div>
-      <h2 id="plan-h">ست خطوات لين السبت</h2>
+      <h2 id="plan-h">سبع خطوات لين السبت</h2>
       <p>علّموا الخطوة لما يخلّصها فريقكم، والعلامات تنحفظ في هذا المتصفح بس.</p>
     </div>
-    <div class="progress"><span><b id="done-count">0</b> من <b id="total-count">6</b> خطوات خلصت</span><button class="linkbtn" id="reset" type="button">امسح العلامات</button></div>
+    <div class="progress"><span><b id="done-count">0</b> من <b id="total-count">7</b> خطوات خلصت</span><button class="linkbtn" id="reset" type="button">امسح العلامات</button></div>
   </section>
 
   <ol class="parts" id="parts" style="margin-top:-24px"></ol>
@@ -268,25 +320,24 @@ code{unicode-bidi:isolate;direction:ltr}
     <div class="section-head" style="grid-column:1/-1">
       <div class="eyebrow">قبل لا تسلّمون</div>
       <h2 id="sub-h">كيف تنحسب الدرجة (من 20)</h2>
+      <p>نفسها لكل المسارات. والدرجة ما تعتمد على حجم المشروع ولا على الأداة.</p>
     </div>
-    <div>
-      <h3 style="margin-bottom:8px">أربعة معايير، لكل المسارات</h3>
-      <ul>
-        <li><b>المشكلة وقيمتها (4):</b> حقيقية وواضحة، ومعروف مين المستفيد، وكيف تفيد الناس.</li>
-        <li><b>استخدام الذكاء الاصطناعي (6):</b> تقنية أو أداة من المقرر، مستخدمة صح ومشروحة.</li>
-        <li><b>يشتغل (6):</b> الفيديو يوريه وهو يشتغل من البداية للنهاية.</li>
-        <li><b>التقرير (4):</b> كل الأقسام كاملة وصادقة، ومعها مين سوّى إيش.</li>
-      </ul>
+    <div class="marks">
+      <div class="grp"><h4><span>المشكلة وقيمتها</span><span>4</span></h4><ul><li>مشكلة واضحة ومستفيد معروف (2)</li><li>قيمة حقيقية لهذا المستفيد (2)</li></ul></div>
+      <div class="grp"><h4><span>استخدام الذكاء الاصطناعي</span><span>6</span></h4><ul><li>مفهوم الذكاء الاصطناعي مناسب للمشكلة (2)</li><li>مطبّق صح (2)</li><li>فاهمينه وتشرحونه بكلامكم (2)</li></ul></div>
+      <div class="grp"><h4><span>يشتغل</span><span>6</span></h4><ul><li>يشتغل من البداية للنهاية في الفيديو، والمسار <span class="en">D</span>: التجربة تشتغل (3)</li><li>جرّبتوه وتحققتوا: حالة عادية، ومدخل مختلف، وحالة طرفية، والمسار <span class="en">D</span>: النتائج تدعم الاستنتاج (3)</li></ul></div>
+      <div class="grp"><h4><span>التقرير</span><span>4</span></h4><ul><li>واضح وكامل (2)</li><li>مين سوّى إيش، وأدوات الذكاء الاصطناعي، والحدود (2)</li></ul></div>
     </div>
     <div style="display:grid;gap:10px;align-content:start">
       <h3>اسم ملف التقرير</h3>
       <div class="filename"><code id="fname">AI4101_Project_&lt;TeamName&gt;.pdf</code><button class="btn" type="button" id="copy">انسخ</button><span class="copied" id="copied" hidden>انتسخ</span></div>
-      <p class="plain" style="margin:0">العضو اللي ما يبان دوره في جدول «مين سوّى إيش»، ممكن تختلف درجته عن باقي الفريق.</p>
+      <p class="plain" style="margin:0">العضو اللي ما يبان دوره في جدول «مين سوّى إيش»، ممكن تختلف درجته عن باقي الفريق. والدكتور ممكن يطلب من أي عضو نقاش قصير (حوالي 5 دقايق) يشرح فيه الشغل، وهذا مو عرض تقديمي ولا عليه درجة.</p>
     </div>
   </section>
 
   <footer>
     <span>عندكم سؤال عن فكرتكم؟ اسألوا الدكتور قبل الخميس 10 ديسمبر.</span>
+    <span class="updated">آخر تحديث: 8 ديسمبر 2026. الدليل بالإنجليزي هو المرجع الرسمي.</span>
     <span>مورد تعليمي مفتوح لمقرر <span class="en">AI4101</span> · اختيار ومراجعة وتوجيه أكاديمي: د. أحمد الهندي · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><span class="en">CC BY 4.0</span></a></span>
   </footer>
 </div>
@@ -300,14 +351,15 @@ const CONFIG = {
 // One entry per step of the guide. Wording follows the guide; the guide stays the reference.
 const Q = (rows) => `<div class="tablewrap"><table class="problems"><tbody>${rows.map(([a,b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
 const PARTS = [
-  {n:"1", t:"سجّلوا فريقكم", m:"الخميس 10 ديسمبر", p:1, goal:"أربعة أعضاء بالكثير، ومسار واحد، وفكرتكم في سطر، في نموذج الجامعة (زر «سجّل فريقك» فوق في ملفاتكم).", out:[]},
-  {n:"2", t:"ابنوه", m:"", p:1, goal:"صغير وحقيقي: مشكلة وحدة، مستخدم واحد، وشي واحد يشتغل. وراجعوا شروط مساركم.", out:[]},
-  {n:"3", t:"جرّبوه", m:"", p:2, goal:"سوّوا ثلاث تجارب بمدخلات واقعية: إيش دخل، وإيش كنتوا متوقعين، وإيش صار.", out:[["report","التقرير، القسم 4"]]},
-  {n:"4", t:"صوّروا الفيديو", m:"3 دقايق بالكثير", p:2, goal:"تسجيل شاشة من البداية للنهاية. ارفعوه على YouTube كـ Unlisted، وغطّوا أي token أو key أو رابط webhook.", out:[["shot","رابط الفيديو"]]},
-  {n:"5", t:"اكتبوا التقرير", m:"", p:2, goal:"استخدموا القالب. عبّوا جدول مين سوّى إيش، وإيش أدوات الذكاء الاصطناعي اللي استخدمتوها وفي إيش. مسار D يكتب الورقة بداله.", out:[["report","التقرير كامل"]]},
-  {n:"6", t:"سلّموا في Blackboard", m:"السبت 19 ديسمبر", p:2, goal:"واحد من الفريق يسلّم ملف PDF عن الكل، وداخله رابط الفيديو ورابط شغلكم.", out:[]}
+  {n:"1", t:"اختاروا مساركم", m:"", p:1, goal:"اقرؤوا المسارات الأربعة والأفكار، وبعدين اتفقوا على مشكلة صغيرة وحدة، ومستخدم واحد، والذكاء الاصطناعي اللي داخل الحل.", out:[]},
+  {n:"2", t:"سجّلوا فريقكم", m:"الخميس 10 ديسمبر", p:1, goal:"أربعة أعضاء بالكثير، ومسار واحد، وفكرتكم في سطر، في نموذج الجامعة (زر «سجّل فريقك» فوق في ملفاتكم).", out:[]},
+  {n:"3", t:"ابنوه", m:"", p:1, goal:"صغير وحقيقي: مشكلة وحدة، مستخدم واحد، وشي واحد يشتغل. وراجعوا شروط مساركم.", out:[]},
+  {n:"4", t:"جرّبوه", m:"", p:3, goal:"ثلاث تجارب: حالة عادية، ومدخل مختلف، وحالة طرفية. إيش دخل، وإيش كنتوا متوقعين، وإيش صار، ونجحت ولا لا.", out:[["report","التقرير، القسم 4"]]},
+  {n:"5", t:"صوّروا الفيديو", m:"3 دقايق بالكثير", p:3, goal:"تسجيل شاشة من البداية للنهاية. ارفعوه على YouTube كـ Unlisted، وغطّوا أي token أو key أو رابط webhook.", out:[["shot","رابط الفيديو"]]},
+  {n:"6", t:"اكتبوا التقرير", m:"", p:3, goal:"استخدموا القالب، ومعه قسم Connection to AI4101. عبّوا جدول مين سوّى إيش، وإيش أدوات الذكاء الاصطناعي اللي استخدمتوها وفي إيش. مسار D يكتب الورقة بداله.", out:[["report","التقرير كامل"]]},
+  {n:"7", t:"سلّموا في Blackboard", m:"السبت 19 ديسمبر", p:1, goal:"واحد من الفريق يسلّم ملف PDF عن الكل، وداخله رابط الفيديو ورابط شغلكم.", out:[]}
 ];
-const KEY = "ai4101_project_steps";
+const KEY = "ai4101_project_steps_v2";
 
 let done = {};
 try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
